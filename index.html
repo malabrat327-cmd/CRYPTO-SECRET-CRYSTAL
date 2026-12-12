@@ -81,10 +81,14 @@
       background: radial-gradient(circle at center, rgba(74, 222, 128, 0.22) 0%, rgba(16, 24, 20, 0.95) 75%);
     }
 
-    .scale-unlocked-glow {
-      border-color: #4ade80 !important;
-      background: radial-gradient(circle at center, rgba(74, 222, 128, 0.24) 0%, rgba(13, 24, 18, 0.96) 78%);
-      box-shadow: 0 0 16px rgba(74, 222, 128, 0.38), inset 0 0 10px rgba(74, 222, 128, 0.18);
+    .scale-green-frame {
+      border-color: rgba(74, 222, 128, 0.75) !important;
+      background: radial-gradient(circle at center, rgba(74, 222, 128, 0.20) 0%, rgba(12, 22, 17, 0.96) 80%);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.28), inset 0 0 10px rgba(74, 222, 128, 0.14);
+    }
+
+    .scale-pending-dim {
+      opacity: 0.72;
     }
 
     .btn-gold {
@@ -780,13 +784,13 @@
       container.innerHTML = milestones.map((lvl, idx) => {
         const item = NFT_CATALOG.find(x => x.reqLevel === lvl) || NFT_CATALOG[0];
         const unlocked = state.forgeLevel >= lvl || state.onChainOwned.includes(item.id);
-        const greenGlow = unlocked ? 'rgba(74,222,128,0.85)' : item.glowColor;
+        const greenGlow = 'rgba(74,222,128,0.72)';
         return `
-          <div onclick="openItemModal('${item.id}')" class="cursor-pointer rounded-xl p-1.5 border transition flex flex-col items-center justify-between ${unlocked ? 'scale-unlocked-glow' : 'bg-[#0c120f] border-white/10 opacity-60 hover:opacity-95'}">
+          <div onclick="openItemModal('${item.id}')" class="cursor-pointer rounded-xl p-1.5 border transition flex flex-col items-center justify-between scale-green-frame ${unlocked ? '' : 'scale-pending-dim'}">
             <div class="w-10 h-10 flex items-center justify-center">
               ${renderWeaponPNG(item, 'w-9 h-9', (idx * 0.35).toFixed(2), greenGlow)}
             </div>
-            <span class="text-[11px] font-extrabold mt-0.5 ${unlocked ? 'text-emerald-300' : 'text-stone-400'}">${lvl}</span>
+            <span class="text-[11px] font-extrabold mt-0.5 text-emerald-300">${lvl}</span>
           </div>
         `;
       }).join('');
