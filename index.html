@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CRYPTO SECRET CRYSTAL — NFT Кузница и Инвентарь</title>
+  <title>CRYPTO SECRET CRYSTAL — Кузница и NFT Инвентарь</title>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
     :root {
-      --bg-dark: #070d0a;
-      --bg-panel: #0e1a14;
-      --bg-card: #12221a;
-      --border: #1f3b2c;
-      --accent-green: #22e584;
-      --accent-gold: #f5b942;
-      --text-main: #eef7f2;
-      --text-muted: #8aa899;
+      --bg-outer: #050b08;
+      --bg-panel: #0b1611;
+      --bg-card: #102018;
+      --border-green: #1d3b2b;
+      --border-wood: #5a3419;
+      --bg-wood: linear-gradient(180deg, #2b180c 0%, #1d1008 100%);
+      --green: #22e584;
+      --green-soft: rgba(34, 229, 132, 0.16);
+      --gold: #f5b942;
+      --gold-btn: linear-gradient(180deg, #ffd15c 0%, #d98212 100%);
+      --blue-btn: linear-gradient(180deg, #29a8ff 0%, #1577d4 100%);
+      --text: #eef7f2;
+      --muted: #8aa899;
     }
 
     * {
@@ -26,585 +31,955 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(34, 229, 132, 0.14), transparent 55%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.10), transparent 45%),
-        var(--bg-dark);
-      color: var(--text-main);
+        radial-gradient(circle at 50% 0%, rgba(34, 229, 132, 0.14), transparent 50%),
+        var(--bg-outer);
+      color: var(--text);
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px 12px 40px;
     }
 
-    .app {
-      max-width: 960px;
+    .wrap {
+      max-width: 540px;
       margin: 0 auto;
     }
 
-    .header {
-      background: linear-gradient(180deg, rgba(22, 41, 31, 0.95), rgba(11, 22, 17, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand h1 {
-      font-size: 20px;
-      letter-spacing: 0.5px;
-      color: var(--accent-green);
-    }
-
-    .brand p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .stat-pill {
-      background: rgba(7, 13, 10, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .stat-pill span {
-      color: var(--accent-gold);
-    }
-
-    .wallet-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      border-color: var(--accent-green);
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #16a34a, #22e584);
-      color: #05110a;
-      border: none;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #d97706, #f5b942);
-      color: #160e02;
-      border: none;
-    }
-
-    .forge-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .forge-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .forge-top h2 {
-      font-size: 16px;
-    }
-
-    .levels-row {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 640px) {
-      .levels-row {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .lvl-node {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .lvl-node.unlocked {
-      border-color: rgba(34, 229, 132, 0.55);
-      box-shadow: 0 0 14px rgba(34, 229, 132, 0.12);
-    }
-
-    .lvl-node img {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      mix-blend-mode: screen;
-      display: block;
-      margin: 0 auto 6px;
-      animation: floatMini 3.4s ease-in-out infinite;
-    }
-
-    .lvl-node .lvl-num {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-green);
-    }
-
-    .lvl-node.locked .lvl-num {
-      color: var(--text-muted);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--accent-green);
-      border-color: var(--accent-green);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    /* Шапка */
+    .top-header {
+      background: linear-gradient(180deg, #13251c 0%, #0a140f 100%);
+      border: 1px solid var(--border-green);
+      border-radius: 20px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
 
-    .card-img-wrap {
-      position: relative;
-      background: radial-gradient(circle at center, var(--glow-bg, rgba(34, 229, 132, 0.14)), rgba(7, 13, 10, 0.92) 74%);
-      border-radius: 12px;
-      height: 154px;
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-gem {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 35% 30%, #4fffa7, #0e7a47 75%);
+      border: 1px solid rgba(79, 255, 167, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(34, 229, 132, 0.25);
     }
 
-    .card-img-wrap img {
-      max-height: 128px;
-      max-width: 128px;
-      object-fit: contain;
-      mix-blend-mode: screen;
-      animation: floatTool 3.8s ease-in-out infinite;
-      filter: drop-shadow(0 0 10px var(--glow-color, rgba(203, 213, 225, 0.35)));
+    .brand-gem::before {
+      content: "";
+      width: 18px;
+      height: 22px;
+      background: linear-gradient(135deg, #c8ffe4, #22e584 55%, #0a5c36);
+      clip-path: polygon(50% 0%, 100% 28%, 82% 100%, 18% 100%, 0% 28%);
     }
 
-    @keyframes floatTool {
-      0%, 100% {
-        transform: translateY(3px) scale(1);
-      }
-      50% {
-        transform: translateY(-5px) scale(1.02);
-      }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #f3fbf7;
     }
 
-    @keyframes floatMini {
-      0%, 100% {
-        transform: translateY(2px);
-      }
-      50% {
-        transform: translateY(-3px);
-      }
-    }
-
-    /* Цвета редкости и лёгкого свечения */
-    .rarity-common {
-      --glow-color: rgba(148, 163, 184, 0.42);
-      --glow-bg: rgba(148, 163, 184, 0.14);
-      --rarity-text: #cbd5e1;
-    }
-    .card.rarity-common { border-color: rgba(148, 163, 184, 0.28); }
-
-    .rarity-uncommon {
-      --glow-color: rgba(74, 222, 128, 0.48);
-      --glow-bg: rgba(74, 222, 128, 0.16);
-      --rarity-text: #4ade80;
-    }
-    .card.rarity-uncommon { border-color: rgba(74, 222, 128, 0.35); }
-
-    .rarity-rare {
-      --glow-color: rgba(56, 189, 248, 0.52);
-      --glow-bg: rgba(56, 189, 248, 0.18);
-      --rarity-text: #38bdf8;
-    }
-    .card.rarity-rare { border-color: rgba(56, 189, 248, 0.38); }
-
-    .rarity-epic {
-      --glow-color: rgba(192, 132, 252, 0.55);
-      --glow-bg: rgba(192, 132, 252, 0.18);
-      --rarity-text: #c084fc;
-    }
-    .card.rarity-epic { border-color: rgba(192, 132, 252, 0.42); }
-
-    .rarity-legendary {
-      --glow-color: rgba(251, 191, 36, 0.58);
-      --glow-bg: rgba(251, 191, 36, 0.20);
-      --rarity-text: #fbbf24;
-    }
-    .card.rarity-legendary { border-color: rgba(251, 191, 36, 0.45); }
-
-    .rarity-mythic {
-      --glow-color: rgba(34, 229, 132, 0.65);
-      --glow-bg: rgba(34, 229, 132, 0.22);
-      --rarity-text: #22e584;
-    }
-    .card.rarity-mythic {
-      border-color: rgba(34, 229, 132, 0.52);
-      box-shadow: 0 0 22px rgba(34, 229, 132, 0.12);
-    }
-
-    .rarity-badge {
-      color: var(--rarity-text);
-      font-weight: 700;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .card-meta {
+    .brand-sub {
       display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
       margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .card-boost {
-      font-size: 13px;
-      color: var(--accent-gold);
+    .user-badge {
+      background: rgba(34, 229, 132, 0.12);
+      border: 1px solid rgba(34, 229, 132, 0.28);
+      color: #9ef5c8;
+      padding: 2px 8px;
+      border-radius: 999px;
       font-weight: 600;
-      margin-top: 6px;
     }
 
-    .card-actions {
+    .forge-badge {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .counters-row {
       display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .counter-pill {
+      background: #070e0a;
+      border: 1px solid var(--border-green);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .counter-pill .val {
+      color: var(--gold);
+    }
+
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .card-actions .btn {
-      flex: 1;
+    .btn-connect {
+      background: var(--blue-btn);
+      color: #fff;
+      border: 1px solid rgba(130, 206, 255, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+    }
+
+    .btn-demo {
+      background: #0e1d16;
+      color: var(--text);
+      border: 1px solid #234735;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-demo.active {
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 12px rgba(34, 229, 132, 0.15);
+    }
+
+    /* Деревянный блок кузницы */
+    .wood-panel {
+      background: var(--bg-wood);
+      border: 2px solid var(--border-wood);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 198, 130, 0.16), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .sync-banner {
+      background: rgba(14, 24, 18, 0.88);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #dcebe3;
+      margin-bottom: 14px;
       text-align: center;
+    }
+
+    .wood-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #fff7e6;
+      margin-bottom: 8px;
+    }
+
+    .wood-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d7c4ab;
+      margin-bottom: 14px;
+    }
+
+    .btn-forge-up {
+      width: 100%;
+      background: var(--gold-btn);
+      color: #1d1103;
+      border: 1px solid #ffe08a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 14px rgba(217, 130, 18, 0.35);
+    }
+
+    .btn-crystals {
+      width: 100%;
+      background: #102119;
+      color: #9bf7c9;
+      border: 1px solid #27523c;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .test-note {
+      font-size: 11px;
+      color: #b79f82;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .scale-box {
+      background: rgba(8, 15, 11, 0.88);
+      border: 1px solid rgba(245, 185, 66, 0.22);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .scale-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .scale-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+    }
+
+    .scale-lvl {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .scale-nodes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .scale-node {
+      background: #0d1913;
+      border: 1px solid #1e382a;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .scale-node.unlocked {
+      border-color: rgba(34, 229, 132, 0.65);
+      box-shadow: 0 0 12px rgba(34, 229, 132, 0.16);
+    }
+
+    .scale-node img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      display: block;
+      margin: 0 auto 4px;
+      animation: floatMini 3.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px var(--glow, rgba(148, 163, 184, 0.35)));
+    }
+
+    .scale-node span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .scale-node.unlocked span {
+      color: var(--green);
+    }
+
+    .scale-tiers {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Вкладки и фильтры */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .main-tab {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-green);
+      border-radius: 14px;
+      padding: 11px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .main-tab.active {
+      background: #12281d;
+      color: #fff;
+      border-color: var(--green);
+      box-shadow: 0 0 16px rgba(34, 229, 132, 0.14);
+    }
+
+    .inv-badge {
+      background: rgba(34, 229, 132, 0.2);
+      color: var(--green);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .filter-chip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-green);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: #143022;
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* Карточки NFT */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nft-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--card-border, var(--border-green));
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .nft-top-tags {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rarity-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--rarity-color, #cbd5e1);
+      border: 1px solid var(--rarity-color, rgba(203, 213, 225, 0.3));
+    }
+
+    .status-pill {
+      color: var(--green);
+    }
+
+    .status-pill.locked {
+      color: var(--muted);
+    }
+
+    .nft-art-box {
+      position: relative;
+      height: 175px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, var(--glow-bg, rgba(34, 229, 132, 0.14)), #060c09 74%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .nft-art-box img {
+      max-height: 142px;
+      max-width: 142px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      animation: floatTool 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px var(--glow, rgba(203, 213, 225, 0.4)));
+    }
+
+    .type-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(7, 13, 10, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #dcebe3;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .nft-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .nft-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .meta-line .gold-val {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .prog-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #08100c;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22e584);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .btn-claim-nft {
+      width: 100%;
+      background: var(--gold-btn);
+      color: #1c1103;
+      border: 1px solid #ffe08a;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-claim-nft:disabled {
+      background: #14221b;
+      color: var(--muted);
+      border-color: #21382c;
+      cursor: not-allowed;
+    }
+
+    .btn-sell-nft {
+      width: 100%;
+      background: #102119;
+      color: #ffd15c;
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 14px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Редкости */
+    .r-common {
+      --rarity-color: #cbd5e1;
+      --glow: rgba(148, 163, 184, 0.42);
+      --glow-bg: rgba(148, 163, 184, 0.14);
+      --card-border: rgba(148, 163, 184, 0.25);
+    }
+    .r-uncommon {
+      --rarity-color: #4ade80;
+      --glow: rgba(74, 222, 128, 0.48);
+      --glow-bg: rgba(74, 222, 128, 0.16);
+      --card-border: rgba(74, 222, 128, 0.35);
+    }
+    .r-rare {
+      --rarity-color: #38bdf8;
+      --glow: rgba(56, 189, 248, 0.54);
+      --glow-bg: rgba(56, 189, 248, 0.18);
+      --card-border: rgba(56, 189, 248, 0.38);
+    }
+    .r-epic {
+      --rarity-color: #c084fc;
+      --glow: rgba(192, 132, 252, 0.56);
+      --glow-bg: rgba(192, 132, 252, 0.18);
+      --card-border: rgba(192, 132, 252, 0.42);
+    }
+    .r-legendary {
+      --rarity-color: #fbbf24;
+      --glow: rgba(251, 191, 36, 0.6);
+      --glow-bg: rgba(251, 191, 36, 0.2);
+      --card-border: rgba(251, 191, 36, 0.45);
+    }
+    .r-mythic {
+      --rarity-color: #22e584;
+      --glow: rgba(34, 229, 132, 0.68);
+      --glow-bg: rgba(34, 229, 132, 0.22);
+      --card-border: rgba(34, 229, 132, 0.52);
+    }
+
+    @keyframes floatTool {
+      0%, 100% { transform: translateY(3px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    @keyframes floatMini {
+      0%, 100% { transform: translateY(2px); }
+      50% { transform: translateY(-3px); }
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #132a1e;
-      border: 1px solid var(--accent-green);
-      color: var(--text-main);
+      background: #11261b;
+      border: 1px solid var(--green);
+      color: #fff;
       padding: 10px 16px;
       border-radius: 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       z-index: 999;
       display: none;
+      max-width: 92vw;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand">
-        <h1>CRYPTO SECRET CRYSTAL</h1>
-        <p>NFT-витрина и инвентарь игрока • Сеть TON</p>
+  <div class="wrap">
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-gem"></div>
+        <div>
+          <div class="brand-title">CRYPTO SECRET CRYSTAL</div>
+          <div class="brand-sub">
+            <span class="user-badge">● @miner_tg</span>
+            <span class="forge-badge" id="hdrForgeLvl">Кузница ур. 1</span>
+          </div>
+        </div>
       </div>
 
-      <div class="stats">
-        <div class="stat-pill">Кузница: <span id="forgeLevelText">Ур. 1</span></div>
-        <div class="stat-pill">Скорость: <span id="mineRateText">+0.0 H</span></div>
-        <div class="stat-pill">В кошельке NFT: <span id="mintedCountText">0 / 6</span></div>
+      <div class="counters-row">
+        <div class="counter-pill">⚒ <span class="val" id="hdrRate">0.0 H</span></div>
+        <div class="counter-pill">C <span class="val" id="hdrCoins">1 450</span></div>
       </div>
 
-      <div class="wallet-bar">
-        <div id="ton-connect-btn"></div>
-        <button class="btn" id="demoWalletBtn" type="button">Демо-кошелёк TON</button>
+      <div class="wallet-actions">
+        <div id="ton-connect-slot"></div>
+        <button class="btn-demo" id="demoWalletBtn" type="button">🔗 Демо-кошелёк TON</button>
       </div>
     </header>
 
-    <section class="forge-box">
-      <div class="forge-top">
-        <h2>Шкала открытия в Кузнице (1 — 100)</h2>
-        <button class="btn btn-gold" id="levelUpBtn" type="button">Прокачать Кузницу (+20 ур.)</button>
+    <section class="wood-panel">
+      <div class="sync-banner">
+        ⚒ Единый арсенал: Telegram Mini App ↔ Сайт ↔ Блокчейн TON
       </div>
-      <div class="levels-row" id="levelsRow"></div>
+
+      <h1 class="wood-title">Кузница Кристальных Топоров и Молотов</h1>
+      <p class="wood-desc">
+        Прокачивай Кузницу в Telegram-игре Crypto Secret Crystal, чтобы постепенно открывать легендарные топоры и молоты и выводить их в виде NFT на кошелёк TON — или сминти редкий инструмент прямо здесь на сайте, чтобы мгновенно ускорить добычу кристаллов в шахте!
+      </p>
+
+      <button class="btn-forge-up" id="forgeUpBtn" type="button">⚒ Прокачать Кузницу (+20 ур.)</button>
+      <button class="btn-crystals" id="mineCoinsBtn" type="button">💎 Добыть кристаллы (+500 монет)</button>
+      <div class="test-note">*Тест прогресса: открывает новые топоры и молоты в игре для вывода в NFT</div>
+
+      <div class="scale-box">
+        <div class="scale-head">
+          <span class="scale-label">ШКАЛА ОТКРЫТИЯ В КУЗНИЦЕ</span>
+          <span class="scale-lvl" id="scaleLvlText">Уровень: 1 / 100</span>
+        </div>
+        <div class="scale-nodes" id="scaleNodes"></div>
+        <div class="scale-tiers">
+          ✦ Ур. 1–20: +20 за 10 ч · Ур. 40–80: +50 за 10 ч · Ур. 100+: +120 за 10 ч
+        </div>
+      </div>
     </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabShowcase" type="button">Витрина NFT (6)</button>
-      <button class="tab-btn" id="tabInventory" type="button">Инвентарь игрока</button>
+    <div class="main-tabs">
+      <button class="main-tab active" id="tabShowcaseBtn" type="button">⚒ Витрина NFT (Кузница)</button>
+      <button class="main-tab" id="tabInventoryBtn" type="button">
+        🎒 Инвентарь игрока <span class="inv-badge" id="invCountBadge">0</span>
+      </button>
     </div>
 
-    <main id="contentGrid" class="grid"></main>
+    <div class="filters-bar">
+      <button class="filter-chip active" data-filter="all" type="button">Все (6)</button>
+      <button class="filter-chip" data-filter="axe" type="button">⚒ Топоры</button>
+      <button class="filter-chip" data-filter="hammer" type="button">🔨 Молоты</button>
+      <button class="filter-chip" data-filter="available" type="button">✦ Доступны к открытию</button>
+      <button class="filter-chip" data-filter="wallet" type="button">💎 В кошельке</button>
+    </div>
+
+    <div class="cards-stack" id="cardsStack"></div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const NFT_ITEMS = [
-      { id: "axe-1", name: "Рунный топор шахтёра", reqLevel: 1, rarity: "Обычный", rarityClass: "rarity-common", boost: 0.3, img: "./axe-1.png" },
-      { id: "axe-20", name: "Двулезвийный топор следопыта", reqLevel: 20, rarity: "Необычный", rarityClass: "rarity-uncommon", boost: 0.7, img: "./axe-20.png" },
-      { id: "axe-40", name: "Изумрудный топор кристаллов", reqLevel: 40, rarity: "Редкий", rarityClass: "rarity-rare", boost: 1.4, img: "./axe-40.png" },
-      { id: "axe-60", name: "Тёмный клинок бездны", reqLevel: 60, rarity: "Эпический", rarityClass: "rarity-epic", boost: 2.5, img: "./axe-60.png" },
-      { id: "axe-80", name: "Ледяной топор глубин", reqLevel: 80, rarity: "Легендарный", rarityClass: "rarity-legendary", boost: 4.2, img: "./axe-80.png" },
-      { id: "axe-100", name: "Огненный молот титана", reqLevel: 100, rarity: "Мифический", rarityClass: "rarity-mythic", boost: 7.5, img: "./axe-100.png" }
+    const ITEMS = [
+      {
+        id: "axe-1",
+        kind: "axe",
+        kindLabel: "Топор · Ур. 1",
+        name: "Рунный Секач Шахтёра",
+        desc: "Стартовый инструмент из подземной штольни. Надёжно откалывает первые кристаллы.",
+        reqLevel: 1,
+        rarity: "Обычный",
+        rarityClass: "r-common",
+        rateAdd: 0.3,
+        bonusText: "+20 за 10 ч",
+        img: "./axe-1.png"
+      },
+      {
+        id: "axe-20",
+        kind: "axe",
+        kindLabel: "Топор · Ур. 20",
+        name: "Двулезвийный Топор Глубин",
+        desc: "Закалён в горне Кузницы 20-го уровня. Высекает самородки при каждом ударе.",
+        reqLevel: 20,
+        rarity: "Необычный",
+        rarityClass: "r-uncommon",
+        rateAdd: 0.7,
+        bonusText: "+35 за 10 ч",
+        img: "./axe-20.png"
+      },
+      {
+        id: "axe-40",
+        kind: "axe",
+        kindLabel: "Топор · Ур. 40",
+        name: "Изумрудный Секир Кристаллов",
+        desc: "Напитан энергией зелёных кристаллов шахты и ускоряет добычу редких жил.",
+        reqLevel: 40,
+        rarity: "Редкий",
+        rarityClass: "r-rare",
+        rateAdd: 1.4,
+        bonusText: "+50 за 10 ч",
+        img: "./axe-40.png"
+      },
+      {
+        id: "axe-60",
+        kind: "axe",
+        kindLabel: "Топор · Ур. 60",
+        name: "Клинок Бездны Кузницы",
+        desc: "Тёмное лезвие с магическим свечением для пробивания плотных пород.",
+        reqLevel: 60,
+        rarity: "Эпический",
+        rarityClass: "r-epic",
+        rateAdd: 2.5,
+        bonusText: "+75 за 10 ч",
+        img: "./axe-60.png"
+      },
+      {
+        id: "axe-80",
+        kind: "axe",
+        kindLabel: "Топор · Ур. 80",
+        name: "Ледяной Топор Вечной Мерзлоты",
+        desc: "Морозный артефакт глубин, усиливающий выход кристаллов на высоких уровнях.",
+        reqLevel: 80,
+        rarity: "Легендарный",
+        rarityClass: "r-legendary",
+        rateAdd: 4.2,
+        bonusText: "+95 за 10 ч",
+        img: "./axe-80.png"
+      },
+      {
+        id: "axe-100",
+        kind: "hammer",
+        kindLabel: "Молот · Ур. 100",
+        name: "Огненный Молот Титана",
+        desc: "Вершина кузнечного мастерства на 100 уровне. Сокрушает любые кристальные глыбы.",
+        reqLevel: 100,
+        rarity: "Мифический",
+        rarityClass: "r-mythic",
+        rateAdd: 7.5,
+        bonusText: "+120 за 10 ч",
+        img: "./axe-100.png"
+      }
     ];
 
-    const STORAGE_KEY = "csc_nft_portal_state_v2";
-
+    const STORE_KEY = "csc_forge_portal_state_v3";
     let state = {
       forgeLevel: 1,
-      mintedIds: [],
-      walletConnected: false,
-      activeTab: "showcase"
+      coins: 1450,
+      minted: [],
+      demoWallet: false,
+      tab: "showcase",
+      filter: "all"
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved) state = { ...state, ...saved };
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+      if (raw) state = { ...state, ...raw };
     } catch (_) {}
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function save() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
     }
 
-    function showToast(msg) {
+    function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2600);
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { el.style.display = "none"; }, 2500);
     }
 
-    function isWalletReady() {
-      return state.walletConnected || Boolean(window.tonConnectUI && window.tonConnectUI.wallet);
+    function hasWallet() {
+      return state.demoWallet || Boolean(window.tonConnectUI && window.tonConnectUI.wallet);
     }
 
-    function mintOrClaim(itemId) {
-      if (!isWalletReady()) {
-        showToast("Сначала подключи TON-кошелёк или нажми «Демо-кошелёк TON»");
+    window.claimNft = function (id) {
+      if (!hasWallet()) {
+        toast("Подключи кошелёк TON или «Демо-кошелёк TON»");
         return;
       }
-      const item = NFT_ITEMS.find((x) => x.id === itemId);
+      const item = ITEMS.find((x) => x.id === id);
       if (!item) return;
       if (state.forgeLevel < item.reqLevel) {
-        showToast(`Нужен уровень Кузницы ${item.reqLevel}`);
+        toast(`Откроется на ${item.reqLevel} уровне Кузницы`);
         return;
       }
-      if (!state.mintedIds.includes(item.id)) {
-        state.mintedIds.push(item.id);
-        saveState();
-        renderAll();
-        showToast(`NFT «${item.name}» добавлен в инвентарь и активирован в игре`);
+      if (!state.minted.includes(id)) {
+        state.minted.push(id);
+        save();
+        render();
+        toast(`«${item.name}» выведен в NFT и добавлен в инвентарь`);
       }
-    }
+    };
 
-    function removeFromWallet(itemId) {
-      state.mintedIds = state.mintedIds.filter((id) => id !== itemId);
-      saveState();
-      renderAll();
-      showToast("Предмет передан из кошелька — бонус в игре пересчитан");
-    }
+    window.sellNft = function (id) {
+      state.minted = state.minted.filter((x) => x !== id);
+      state.coins += 250;
+      save();
+      render();
+      toast("NFT передан из кошелька (+250 монет, скорость пересчитана)");
+    };
 
-    function renderHeaderAndForge() {
-      document.getElementById("forgeLevelText").textContent = `Ур. ${state.forgeLevel}`;
-      const activeBoost = NFT_ITEMS
-        .filter((item) => state.mintedIds.includes(item.id))
-        .reduce((sum, item) => sum + item.boost, 0);
-      document.getElementById("mineRateText").textContent = `+${activeBoost.toFixed(1)} H`;
-      document.getElementById("mintedCountText").textContent = `${state.mintedIds.length} / ${NFT_ITEMS.length}`;
-      document.getElementById("demoWalletBtn").textContent = state.walletConnected
-        ? "Демо-кошелёк: подключён"
-        : "Демо-кошелёк TON";
+    function renderTopAndForge() {
+      document.getElementById("hdrForgeLvl").textContent = `Кузница ур. ${state.forgeLevel}`;
+      document.getElementById("scaleLvlText").textContent = `Уровень: ${state.forgeLevel} / 100`;
+      document.getElementById("hdrCoins").textContent = state.coins.toLocaleString("ru-RU");
+      document.getElementById("invCountBadge").textContent = state.minted.length;
 
-      const levelsRow = document.getElementById("levelsRow");
-      levelsRow.innerHTML = NFT_ITEMS.map((item, idx) => {
+      const rate = ITEMS
+        .filter((x) => state.minted.includes(x.id))
+        .reduce((acc, x) => acc + x.rateAdd, 0);
+      document.getElementById("hdrRate").textContent = `${rate.toFixed(1)} H`;
+
+      const demoBtn = document.getElementById("demoWalletBtn");
+      demoBtn.classList.toggle("active", state.demoWallet);
+      demoBtn.textContent = state.demoWallet ? "✓ Демо-кошелёк TON" : "🔗 Демо-кошелёк TON";
+
+      document.getElementById("scaleNodes").innerHTML = ITEMS.map((item, idx) => {
         const unlocked = state.forgeLevel >= item.reqLevel;
         return `
-          <div class="lvl-node ${item.rarityClass} ${unlocked ? "unlocked" : "locked"}" title="${item.name} (${item.rarity})">
-            <img src="${item.img}" alt="${item.name}" style="animation-delay: ${(idx * 0.35).toFixed(2)}s;" />
-            <div class="lvl-num">Ур. ${item.reqLevel}</div>
+          <div class="scale-node ${item.rarityClass} ${unlocked ? "unlocked" : ""}" onclick="toast('${item.name} — ${item.rarity}')">
+            <img src="${item.img}" alt="${item.name}" style="animation-delay:${(idx * 0.35).toFixed(2)}s" />
+            <span>${item.reqLevel}</span>
           </div>
         `;
       }).join("");
     }
 
-    function renderGrid() {
-      const grid = document.getElementById("contentGrid");
-      const items = state.activeTab === "showcase"
-        ? NFT_ITEMS
-        : NFT_ITEMS.filter((item) => state.mintedIds.includes(item.id));
+    function getFilteredItems() {
+      let list = state.tab === "inventory"
+        ? ITEMS.filter((x) => state.minted.includes(x.id))
+        : [...ITEMS];
 
-      if (items.length === 0) {
-        grid.innerHTML = `
-          <div class="card" style="grid-column: 1 / -1; text-align: center;">
-            <div class="card-title">В инвентаре пока нет NFT-предметов</div>
-            <p style="color: var(--text-muted); font-size: 13px;">
-              Подключи кошелёк и сминти доступный топор или молот на витрине.
-            </p>
+      if (state.filter === "axe") list = list.filter((x) => x.kind === "axe");
+      if (state.filter === "hammer") list = list.filter((x) => x.kind === "hammer");
+      if (state.filter === "available") list = list.filter((x) => state.forgeLevel >= x.reqLevel && !state.minted.includes(x.id));
+      if (state.filter === "wallet") list = list.filter((x) => state.minted.includes(x.id));
+      return list;
+    }
+
+    function renderCards() {
+      const stack = document.getElementById("cardsStack");
+      const list = getFilteredItems();
+
+      if (!list.length) {
+        stack.innerHTML = `
+          <div class="nft-card" style="text-align:center; color:var(--muted);">
+            Пока нет предметов по выбранному фильтру. Прокачай Кузницу или выведи открытый инструмент в NFT.
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = items.map((item, idx) => {
-        const unlockedByLevel = state.forgeLevel >= item.reqLevel;
-        const isMinted = state.mintedIds.includes(item.id);
+      stack.innerHTML = list.map((item, idx) => {
+        const unlocked = state.forgeLevel >= item.reqLevel;
+        const inWallet = state.minted.includes(item.id);
+        const progressPct = Math.min(100, Math.round((state.forgeLevel / item.reqLevel) * 100));
 
-        let actionHtml = "";
-        if (isMinted) {
-          actionHtml = `
-            <button class="btn" type="button" disabled>В кошельке ✓</button>
-            <button class="btn" type="button" onclick="removeFromWallet('${item.id}')">Продать / Выгрузить</button>
+        const statusLabel = inWallet
+          ? "💎 В кошельке TON"
+          : unlocked
+            ? "✦ Открыто в игре!"
+            : `🔒 Откроется на ${item.reqLevel} ур.`;
+
+        let actionBlock = "";
+        if (inWallet) {
+          actionBlock = `
+            <button class="btn-claim-nft" type="button" disabled>✓ Выведено в NFT (TON)</button>
+            <button class="btn-sell-nft" type="button" onclick="sellNft('${item.id}')">Продать / Выгрузить из кошелька</button>
           `;
-        } else if (unlockedByLevel) {
-          actionHtml = `
-            <button class="btn btn-primary" type="button" onclick="mintOrClaim('${item.id}')">
-              Вывести / Сминтить NFT
-            </button>
+        } else if (unlocked) {
+          actionBlock = `
+            <button class="btn-claim-nft" type="button" onclick="claimNft('${item.id}')">⚒ Вывести в NFT (TON)</button>
           `;
         } else {
-          actionHtml = `
-            <button class="btn" type="button" disabled>Откроется на ${item.reqLevel} ур.</button>
+          actionBlock = `
+            <button class="btn-claim-nft" type="button" disabled>Нужен ${item.reqLevel} уровень Кузницы</button>
           `;
         }
 
         return `
-          <article class="card ${item.rarityClass}">
-            <div class="card-img-wrap">
-              <img src="${item.img}" alt="${item.name}" style="animation-delay: ${(idx * 0.45).toFixed(2)}s;" />
+          <article class="nft-card ${item.rarityClass}">
+            <div class="nft-top-tags">
+              <span class="rarity-pill">${item.rarity}</span>
+              <span class="status-pill ${unlocked || inWallet ? "" : "locked"}">${statusLabel}</span>
             </div>
-            <div>
-              <div class="card-title">${item.name}</div>
-              <div class="card-meta">
-                <span>Кузница: ур. ${item.reqLevel}</span>
-                <span class="rarity-badge">${item.rarity}</span>
-              </div>
-              <div class="card-boost">Бонус добычи: +${item.boost.toFixed(1)} H</div>
+
+            <div class="nft-art-box">
+              <img src="${item.img}" alt="${item.name}" style="animation-delay:${(idx * 0.45).toFixed(2)}s" />
+              <span class="type-tag">${item.kindLabel}</span>
             </div>
-            <div class="card-actions">${actionHtml}</div>
+
+            <div class="nft-name">${item.name}</div>
+            <div class="nft-desc">${item.desc}</div>
+
+            <div class="meta-line">
+              <span style="color:var(--muted)">Бонус в шахте:</span>
+              <span class="gold-val">${item.bonusText} (+${item.rateAdd.toFixed(1)} H)</span>
+            </div>
+            <div class="meta-line">
+              <span style="color:var(--muted)">Прогресс Кузницы</span>
+              <span>${Math.min(state.forgeLevel, item.reqLevel)} / ${item.reqLevel} ур.</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${progressPct}%"></div>
+            </div>
+
+            ${actionBlock}
           </article>
         `;
       }).join("");
     }
 
-    function renderAll() {
-      renderHeaderAndForge();
-      renderGrid();
+    function render() {
+      renderTopAndForge();
+      renderCards();
     }
 
-    document.getElementById("levelUpBtn").addEventListener("click", () => {
-      if (state.forgeLevel >= 100) {
-        state.forgeLevel = 1;
-      } else {
-        state.forgeLevel = Math.min(100, state.forgeLevel + 20);
-      }
-      saveState();
-      renderAll();
-      showToast(`Уровень Кузницы: ${state.forgeLevel}`);
+    document.getElementById("forgeUpBtn").addEventListener("click", () => {
+      state.forgeLevel = state.forgeLevel >= 100 ? 1 : Math.min(100, state.forgeLevel + 20);
+      save();
+      render();
+      toast(`Кузница прокачана до ${state.forgeLevel} уровня`);
+    });
+
+    document.getElementById("mineCoinsBtn").addEventListener("click", () => {
+      state.coins += 500;
+      save();
+      render();
+      toast("Добыто +500 кристаллов");
     });
 
     document.getElementById("demoWalletBtn").addEventListener("click", () => {
-      state.walletConnected = !state.walletConnected;
-      saveState();
-      renderAll();
-      showToast(state.walletConnected ? "Демо-кошелёк TON подключён" : "Демо-кошелёк отключён");
+      state.demoWallet = !state.demoWallet;
+      save();
+      render();
+      toast(state.demoWallet ? "Демо-кошелёк TON подключён" : "Демо-кошелёк отключён");
     });
 
-    document.getElementById("tabShowcase").addEventListener("click", () => {
-      state.activeTab = "showcase";
-      document.getElementById("tabShowcase").classList.add("active");
-      document.getElementById("tabInventory").classList.remove("active");
-      renderGrid();
+    document.getElementById("tabShowcaseBtn").addEventListener("click", () => {
+      state.tab = "showcase";
+      document.getElementById("tabShowcaseBtn").classList.add("active");
+      document.getElementById("tabInventoryBtn").classList.remove("active");
+      renderCards();
     });
 
-    document.getElementById("tabInventory").addEventListener("click", () => {
-      state.activeTab = "inventory";
-      document.getElementById("tabInventory").classList.add("active");
-      document.getElementById("tabShowcase").classList.remove("active");
-      renderGrid();
+    document.getElementById("tabInventoryBtn").addEventListener("click", () => {
+      state.tab = "inventory";
+      document.getElementById("tabInventoryBtn").classList.add("active");
+      document.getElementById("tabShowcaseBtn").classList.remove("active");
+      renderCards();
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        renderCards();
+      });
     });
 
     if (window.TON_CONNECT_UI) {
-      window.tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
-        manifestUrl: `${window.location.origin}${window.location.pathname.replace(/index\.html$/, "")}tonconnect-manifest.json`,
-        buttonRootId: "ton-connect-btn"
-      });
+      try {
+        window.tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+          manifestUrl: `${window.location.origin}${window.location.pathname.replace(/index\.html$/, "")}tonconnect-manifest.json`,
+          buttonRootId: "ton-connect-slot"
+        });
+      } catch (_) {}
     }
 
-    renderAll();
+    render();
   </script>
 </body>
 </html>
