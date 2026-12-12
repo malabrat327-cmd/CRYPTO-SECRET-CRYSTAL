@@ -180,6 +180,7 @@
       mix-blend-mode: screen;
       display: block;
       margin: 0 auto 6px;
+      animation: floatMini 3.4s ease-in-out infinite;
     }
 
     .lvl-node .lvl-num {
@@ -231,23 +232,97 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card-img-wrap {
-      background: radial-gradient(circle at center, rgba(34, 229, 132, 0.12), rgba(7, 13, 10, 0.9) 72%);
+      position: relative;
+      background: radial-gradient(circle at center, var(--glow-bg, rgba(34, 229, 132, 0.14)), rgba(7, 13, 10, 0.92) 74%);
       border-radius: 12px;
-      height: 150px;
+      height: 154px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
     }
 
     .card-img-wrap img {
-      max-height: 130px;
-      max-width: 130px;
+      max-height: 128px;
+      max-width: 128px;
       object-fit: contain;
       mix-blend-mode: screen;
+      animation: floatTool 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px var(--glow-color, rgba(203, 213, 225, 0.35)));
+    }
+
+    @keyframes floatTool {
+      0%, 100% {
+        transform: translateY(3px) scale(1);
+      }
+      50% {
+        transform: translateY(-5px) scale(1.02);
+      }
+    }
+
+    @keyframes floatMini {
+      0%, 100% {
+        transform: translateY(2px);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Цвета редкости и лёгкого свечения */
+    .rarity-common {
+      --glow-color: rgba(148, 163, 184, 0.42);
+      --glow-bg: rgba(148, 163, 184, 0.14);
+      --rarity-text: #cbd5e1;
+    }
+    .card.rarity-common { border-color: rgba(148, 163, 184, 0.28); }
+
+    .rarity-uncommon {
+      --glow-color: rgba(74, 222, 128, 0.48);
+      --glow-bg: rgba(74, 222, 128, 0.16);
+      --rarity-text: #4ade80;
+    }
+    .card.rarity-uncommon { border-color: rgba(74, 222, 128, 0.35); }
+
+    .rarity-rare {
+      --glow-color: rgba(56, 189, 248, 0.52);
+      --glow-bg: rgba(56, 189, 248, 0.18);
+      --rarity-text: #38bdf8;
+    }
+    .card.rarity-rare { border-color: rgba(56, 189, 248, 0.38); }
+
+    .rarity-epic {
+      --glow-color: rgba(192, 132, 252, 0.55);
+      --glow-bg: rgba(192, 132, 252, 0.18);
+      --rarity-text: #c084fc;
+    }
+    .card.rarity-epic { border-color: rgba(192, 132, 252, 0.42); }
+
+    .rarity-legendary {
+      --glow-color: rgba(251, 191, 36, 0.58);
+      --glow-bg: rgba(251, 191, 36, 0.20);
+      --rarity-text: #fbbf24;
+    }
+    .card.rarity-legendary { border-color: rgba(251, 191, 36, 0.45); }
+
+    .rarity-mythic {
+      --glow-color: rgba(34, 229, 132, 0.65);
+      --glow-bg: rgba(34, 229, 132, 0.22);
+      --rarity-text: #22e584;
+    }
+    .card.rarity-mythic {
+      border-color: rgba(34, 229, 132, 0.52);
+      box-shadow: 0 0 22px rgba(34, 229, 132, 0.12);
+    }
+
+    .rarity-badge {
+      color: var(--rarity-text);
+      font-weight: 700;
     }
 
     .card-title {
@@ -337,15 +412,15 @@
 
   <script>
     const NFT_ITEMS = [
-      { id: "axe-1", name: "Рунный топор шахтёра", reqLevel: 1, rarity: "Обычный", boost: 0.3, img: "./axe-1.png" },
-      { id: "axe-20", name: "Двулезвийный топор следопыта", reqLevel: 20, rarity: "Необычный", boost: 0.7, img: "./axe-20.png" },
-      { id: "axe-40", name: "Изумрудный топор кристаллов", reqLevel: 40, rarity: "Редкий", boost: 1.4, img: "./axe-40.png" },
-      { id: "axe-60", name: "Тёмный клинок бездны", reqLevel: 60, rarity: "Эпический", boost: 2.5, img: "./axe-60.png" },
-      { id: "axe-80", name: "Ледяной топор глубин", reqLevel: 80, rarity: "Мифический", boost: 4.2, img: "./axe-80.png" },
-      { id: "axe-100", name: "Огненный молот титана", reqLevel: 100, rarity: "Легендарный", boost: 7.5, img: "./axe-100.png" }
+      { id: "axe-1", name: "Рунный топор шахтёра", reqLevel: 1, rarity: "Обычный", rarityClass: "rarity-common", boost: 0.3, img: "./axe-1.png" },
+      { id: "axe-20", name: "Двулезвийный топор следопыта", reqLevel: 20, rarity: "Необычный", rarityClass: "rarity-uncommon", boost: 0.7, img: "./axe-20.png" },
+      { id: "axe-40", name: "Изумрудный топор кристаллов", reqLevel: 40, rarity: "Редкий", rarityClass: "rarity-rare", boost: 1.4, img: "./axe-40.png" },
+      { id: "axe-60", name: "Тёмный клинок бездны", reqLevel: 60, rarity: "Эпический", rarityClass: "rarity-epic", boost: 2.5, img: "./axe-60.png" },
+      { id: "axe-80", name: "Ледяной топор глубин", reqLevel: 80, rarity: "Легендарный", rarityClass: "rarity-legendary", boost: 4.2, img: "./axe-80.png" },
+      { id: "axe-100", name: "Огненный молот титана", reqLevel: 100, rarity: "Мифический", rarityClass: "rarity-mythic", boost: 7.5, img: "./axe-100.png" }
     ];
 
-    const STORAGE_KEY = "csc_nft_portal_state_v1";
+    const STORAGE_KEY = "csc_nft_portal_state_v2";
 
     let state = {
       forgeLevel: 1,
@@ -415,11 +490,11 @@
         : "Демо-кошелёк TON";
 
       const levelsRow = document.getElementById("levelsRow");
-      levelsRow.innerHTML = NFT_ITEMS.map((item) => {
+      levelsRow.innerHTML = NFT_ITEMS.map((item, idx) => {
         const unlocked = state.forgeLevel >= item.reqLevel;
         return `
-          <div class="lvl-node ${unlocked ? "unlocked" : "locked"}" title="${item.name}">
-            <img src="${item.img}" alt="${item.name}" />
+          <div class="lvl-node ${item.rarityClass} ${unlocked ? "unlocked" : "locked"}" title="${item.name} (${item.rarity})">
+            <img src="${item.img}" alt="${item.name}" style="animation-delay: ${(idx * 0.35).toFixed(2)}s;" />
             <div class="lvl-num">Ур. ${item.reqLevel}</div>
           </div>
         `;
@@ -444,7 +519,7 @@
         return;
       }
 
-      grid.innerHTML = items.map((item) => {
+      grid.innerHTML = items.map((item, idx) => {
         const unlockedByLevel = state.forgeLevel >= item.reqLevel;
         const isMinted = state.mintedIds.includes(item.id);
 
@@ -467,15 +542,15 @@
         }
 
         return `
-          <article class="card">
+          <article class="card ${item.rarityClass}">
             <div class="card-img-wrap">
-              <img src="${item.img}" alt="${item.name}" />
+              <img src="${item.img}" alt="${item.name}" style="animation-delay: ${(idx * 0.45).toFixed(2)}s;" />
             </div>
             <div>
               <div class="card-title">${item.name}</div>
               <div class="card-meta">
                 <span>Кузница: ур. ${item.reqLevel}</span>
-                <span>${item.rarity}</span>
+                <span class="rarity-badge">${item.rarity}</span>
               </div>
               <div class="card-boost">Бонус добычи: +${item.boost.toFixed(1)} H</div>
             </div>
