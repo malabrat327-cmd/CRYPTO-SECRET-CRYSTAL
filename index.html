@@ -1,985 +1,1208 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CRYPTO SECRET CRYSTAL — Кузница и NFT Инвентарь</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRYPTO SECRET CRYSTAL — NFT Кузница и Инвентарь</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TON Connect UI SDK -->
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <!-- Google Fonts: Cinzel / Ruslan Display / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-outer: #050b08;
-      --bg-panel: #0b1611;
-      --bg-card: #102018;
-      --border-green: #1d3b2b;
-      --border-wood: #5a3419;
-      --bg-wood: linear-gradient(180deg, #2b180c 0%, #1d1008 100%);
-      --green: #22e584;
-      --green-soft: rgba(34, 229, 132, 0.16);
-      --gold: #f5b942;
-      --gold-btn: linear-gradient(180deg, #ffd15c 0%, #d98212 100%);
-      --blue-btn: linear-gradient(180deg, #29a8ff 0%, #1577d4 100%);
-      --text: #eef7f2;
-      --muted: #8aa899;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      --bg-cave: #0c100e;
+      --bg-panel: #151c18;
+      --wood-dark: #3b2414;
+      --wood-light: #5c3a21;
+      --wood-border: #24150b;
+      --slime-green: #4ade80;
+      --slime-glow: rgba(74, 222, 128, 0.35);
+      --crystal-purple: #a855f7;
+      --crystal-cyan: #38bdf8;
+      --parchment: #f3e5ab;
+      --parchment-dark: #dcc884;
+      --ink-brown: #2c1d11;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(34, 229, 132, 0.14), transparent 50%),
-        var(--bg-outer);
-      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-cave);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(74, 222, 128, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.07) 0%, transparent 50%),
+        linear-gradient(180deg, #0b0f0d 0%, #121815 50%, #090c0a 100%);
+      color: #ecfdf5;
       min-height: 100vh;
-      padding: 14px 12px 40px;
+      overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 540px;
-      margin: 0 auto;
+    .font-fantasy {
+      font-family: 'Cinzel', serif;
     }
 
-    /* Шапка */
-    .top-header {
-      background: linear-gradient(180deg, #13251c 0%, #0a140f 100%);
-      border: 1px solid var(--border-green);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .brand-gem {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: radial-gradient(circle at 35% 30%, #4fffa7, #0e7a47 75%);
-      border: 1px solid rgba(79, 255, 167, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(34, 229, 132, 0.25);
-    }
-
-    .brand-gem::before {
-      content: "";
-      width: 18px;
-      height: 22px;
-      background: linear-gradient(135deg, #c8ffe4, #22e584 55%, #0a5c36);
-      clip-path: polygon(50% 0%, 100% 28%, 82% 100%, 18% 100%, 0% 28%);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #f3fbf7;
-    }
-
-    .brand-sub {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .user-badge {
-      background: rgba(34, 229, 132, 0.12);
-      border: 1px solid rgba(34, 229, 132, 0.28);
-      color: #9ef5c8;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .forge-badge {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .counters-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .counter-pill {
-      background: #070e0a;
-      border: 1px solid var(--border-green);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .counter-pill .val {
-      color: var(--gold);
-    }
-
-    .wallet-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-connect {
-      background: var(--blue-btn);
-      color: #fff;
-      border: 1px solid rgba(130, 206, 255, 0.45);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-    }
-
-    .btn-demo {
-      background: #0e1d16;
-      color: var(--text);
-      border: 1px solid #234735;
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 44px;
-    }
-
-    .btn-demo.active {
-      border-color: var(--green);
-      color: var(--green);
-      box-shadow: 0 0 12px rgba(34, 229, 132, 0.15);
-    }
-
-    /* Деревянный блок кузницы */
-    .wood-panel {
-      background: var(--bg-wood);
-      border: 2px solid var(--border-wood);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 198, 130, 0.16), 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .sync-banner {
-      background: rgba(14, 24, 18, 0.88);
-      border: 1px solid rgba(245, 185, 66, 0.28);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
-      color: #dcebe3;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .wood-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
-      line-height: 1.2;
-      color: #fff7e6;
-      margin-bottom: 8px;
-    }
-
-    .wood-desc {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #d7c4ab;
-      margin-bottom: 14px;
-    }
-
-    .btn-forge-up {
-      width: 100%;
-      background: var(--gold-btn);
-      color: #1d1103;
-      border: 1px solid #ffe08a;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 8px;
-      box-shadow: 0 4px 14px rgba(217, 130, 18, 0.35);
-    }
-
-    .btn-crystals {
-      width: 100%;
-      background: #102119;
-      color: #9bf7c9;
-      border: 1px solid #27523c;
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-
-    .test-note {
-      font-size: 11px;
-      color: #b79f82;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .scale-box {
-      background: rgba(8, 15, 11, 0.88);
-      border: 1px solid rgba(245, 185, 66, 0.22);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .scale-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .scale-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-    }
-
-    .scale-lvl {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .scale-nodes {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .scale-node {
-      background: #0d1913;
-      border: 1px solid #1e382a;
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .scale-node.unlocked {
-      border-color: rgba(34, 229, 132, 0.65);
-      box-shadow: 0 0 12px rgba(34, 229, 132, 0.16);
-    }
-
-    .scale-node img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      mix-blend-mode: screen;
-      display: block;
-      margin: 0 auto 4px;
-      animation: floatMini 3.4s ease-in-out infinite;
-      filter: drop-shadow(0 0 6px var(--glow, rgba(148, 163, 184, 0.35)));
-    }
-
-    .scale-node span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .scale-node.unlocked span {
-      color: var(--green);
-    }
-
-    .scale-tiers {
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.45;
-    }
-
-    /* Вкладки и фильтры */
-    .main-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .main-tab {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-green);
-      border-radius: 14px;
-      padding: 11px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .main-tab.active {
-      background: #12281d;
-      color: #fff;
-      border-color: var(--green);
-      box-shadow: 0 0 16px rgba(34, 229, 132, 0.14);
-    }
-
-    .inv-badge {
-      background: rgba(34, 229, 132, 0.2);
-      color: var(--green);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .filter-chip {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-green);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: #143022;
-      color: var(--green);
-      border-color: var(--green);
-    }
-
-    /* Карточки NFT */
-    .cards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .nft-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--card-border, var(--border-green));
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-    }
-
-    .nft-top-tags {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .rarity-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--rarity-color, #cbd5e1);
-      border: 1px solid var(--rarity-color, rgba(203, 213, 225, 0.3));
-    }
-
-    .status-pill {
-      color: var(--green);
-    }
-
-    .status-pill.locked {
-      color: var(--muted);
-    }
-
-    .nft-art-box {
+    /* Wood & Iron Plank Styling matching the game's signboards & forge */
+    .wood-board {
+      background: linear-gradient(180deg, #4b2e1b 0%, #382112 50%, #2a180d 100%);
+      border: 3px solid #1e1108;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 215, 160, 0.15),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.5),
+        0 10px 25px rgba(0, 0, 0, 0.65);
       position: relative;
-      height: 175px;
-      border-radius: 14px;
-      background: radial-gradient(circle at 50% 50%, var(--glow-bg, rgba(34, 229, 132, 0.14)), #060c09 74%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      overflow: hidden;
     }
 
-    .nft-art-box img {
-      max-height: 142px;
-      max-width: 142px;
-      object-fit: contain;
-      mix-blend-mode: screen;
-      animation: floatTool 3.8s ease-in-out infinite;
-      filter: drop-shadow(0 0 12px var(--glow, rgba(203, 213, 225, 0.4)));
+    /* Mossy / Toxic Slime Accent Bar */
+    .slime-drip {
+      position: relative;
     }
-
-    .type-tag {
+    .slime-drip::before {
+      content: '';
       position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(7, 13, 10, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #dcebe3;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-    }
-
-    .nft-name {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .nft-desc {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .meta-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
-
-    .meta-line .gold-val {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .prog-track {
-      height: 7px;
+      top: -3px;
+      left: 8%;
+      right: 8%;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #4ade80, #22c55e, #86efac, transparent);
       border-radius: 999px;
-      background: #08100c;
-      overflow: hidden;
-      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(74, 222, 128, 0.6);
     }
 
-    .prog-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #16a34a, #22e584);
+    /* Parchment Quest Card matching screenshot #2 */
+    .parchment-box {
+      background: linear-gradient(180deg, #f6e9b8 0%, #ead693 100%);
+      color: var(--ink-brown);
+      border: 2px solid #8c6d3f;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Game HUD Pill matching top bar in screenshots */
+    .hud-pill {
+      background: rgba(14, 20, 17, 0.88);
+      border: 1.5px solid rgba(74, 222, 128, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Active Weapon Slot Glow matching screenshot #4 */
+    .slot-active {
+      border-color: #4ade80 !important;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.45), inset 0 0 14px rgba(74, 222, 128, 0.2);
+      background: radial-gradient(circle at center, rgba(74, 222, 128, 0.22) 0%, rgba(16, 24, 20, 0.95) 75%);
+    }
+
+    /* Gold Action Button matching "Забрать" button */
+    .btn-gold {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 60%, #ca8a04 100%);
+      color: #271605;
+      border: 1.5px solid #713f12;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 0 #713f12;
+      transition: all 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 0 #713f12;
+    }
+
+    /* Emerald Mint Button */
+    .btn-emerald {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 60%, #15803d 100%);
+      color: #052e16;
+      border: 1.5px solid #14532d;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #14532d, 0 0 14px rgba(74, 222, 128, 0.35);
+      transition: all 0.15s ease;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-emerald:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #14532d;
+    }
+
+    /* Amethyst Button */
+    .btn-amethyst {
+      background: linear-gradient(180deg, #c084fc 0%, #9333ea 65%, #6b21a8 100%);
+      color: #ffffff;
+      border: 1.5px solid #3b0764;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 3px 0 #3b0764, 0 0 14px rgba(168, 85, 247, 0.35);
+      transition: all 0.15s ease;
+    }
+    .btn-amethyst:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Floating crystal animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    .animate-weapon {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1210;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f4538;
       border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .btn-claim-nft {
-      width: 100%;
-      background: var(--gold-btn);
-      color: #1c1103;
-      border: 1px solid #ffe08a;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-claim-nft:disabled {
-      background: #14221b;
-      color: var(--muted);
-      border-color: #21382c;
-      cursor: not-allowed;
-    }
-
-    .btn-sell-nft {
-      width: 100%;
-      background: #102119;
-      color: #ffd15c;
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      border-radius: 14px;
-      padding: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    /* Редкости */
-    .r-common {
-      --rarity-color: #cbd5e1;
-      --glow: rgba(148, 163, 184, 0.42);
-      --glow-bg: rgba(148, 163, 184, 0.14);
-      --card-border: rgba(148, 163, 184, 0.25);
-    }
-    .r-uncommon {
-      --rarity-color: #4ade80;
-      --glow: rgba(74, 222, 128, 0.48);
-      --glow-bg: rgba(74, 222, 128, 0.16);
-      --card-border: rgba(74, 222, 128, 0.35);
-    }
-    .r-rare {
-      --rarity-color: #38bdf8;
-      --glow: rgba(56, 189, 248, 0.54);
-      --glow-bg: rgba(56, 189, 248, 0.18);
-      --card-border: rgba(56, 189, 248, 0.38);
-    }
-    .r-epic {
-      --rarity-color: #c084fc;
-      --glow: rgba(192, 132, 252, 0.56);
-      --glow-bg: rgba(192, 132, 252, 0.18);
-      --card-border: rgba(192, 132, 252, 0.42);
-    }
-    .r-legendary {
-      --rarity-color: #fbbf24;
-      --glow: rgba(251, 191, 36, 0.6);
-      --glow-bg: rgba(251, 191, 36, 0.2);
-      --card-border: rgba(251, 191, 36, 0.45);
-    }
-    .r-mythic {
-      --rarity-color: #22e584;
-      --glow: rgba(34, 229, 132, 0.68);
-      --glow-bg: rgba(34, 229, 132, 0.22);
-      --card-border: rgba(34, 229, 132, 0.52);
-    }
-
-    @keyframes floatTool {
-      0%, 100% { transform: translateY(3px) scale(1); }
-      50% { transform: translateY(-5px) scale(1.02); }
-    }
-
-    @keyframes floatMini {
-      0%, 100% { transform: translateY(2px); }
-      50% { transform: translateY(-3px); }
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #11261b;
-      border: 1px solid var(--green);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 999;
-      display: none;
-      max-width: 92vw;
-      text-align: center;
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header class="top-header">
-      <div class="brand-row">
-        <div class="brand-gem"></div>
+<body class="antialiased selection:bg-emerald-500 selection:text-black">
+
+  <!-- TOP GAME HUD HEADER -->
+  <header class="sticky top-0 z-40 border-b border-emerald-500/20 bg-[#0b0f0d]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      
+      <!-- Brand + Player Badge -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Crystal Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/25 via-purple-600/25 to-slate-900 border border-emerald-400/50 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 25,10 22,28 10,28 7,10" fill="url(#emblemGrad)" stroke="#86efac" stroke-width="1.5"/>
+            <polygon points="16,2 25,10 16,14 7,10" fill="#a855f7" fill-opacity="0.55"/>
+            <defs>
+              <linearGradient id="emblemGrad" x1="7" y1="2" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4ade80"/>
+                <stop offset="0.55" stop-color="#22c55e"/>
+                <stop offset="1" stop-color="#7e22ce"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
         <div>
-          <div class="brand-title">CRYPTO SECRET CRYSTAL</div>
-          <div class="brand-sub">
-            <span class="user-badge">● @miner_tg</span>
-            <span class="forge-badge" id="hdrForgeLvl">Кузница ур. 1</span>
+          <div class="flex items-center gap-2">
+            <h1 class="font-fantasy text-sm sm:text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-200 to-purple-300">
+              CRYPTO SECRET CRYSTAL
+            </h1>
+            <span class="hidden md:inline-block text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              TON NFT Portal
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-emerald-200/80">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/50 border border-emerald-500/25">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="hudPlayerTag">@miner_tg</span>
+            </span>
+            <span id="hudForgeLvlBadge" class="text-[11px] font-semibold text-amber-300">
+              Кузница ур. <span id="forgeLevelDisplay">45</span>
+            </span>
           </div>
         </div>
       </div>
 
-      <div class="counters-row">
-        <div class="counter-pill">⚒ <span class="val" id="hdrRate">0.0 H</span></div>
-        <div class="counter-pill">C <span class="val" id="hdrCoins">1 450</span></div>
-      </div>
-
-      <div class="wallet-actions">
-        <div id="ton-connect-slot"></div>
-        <button class="btn-demo" id="demoWalletBtn" type="button">🔗 Демо-кошелёк TON</button>
-      </div>
-    </header>
-
-    <section class="wood-panel">
-      <div class="sync-banner">
-        ⚒ Единый арсенал: Telegram Mini App ↔ Сайт ↔ Блокчейн TON
-      </div>
-
-      <h1 class="wood-title">Кузница Кристальных Топоров и Молотов</h1>
-      <p class="wood-desc">
-        Прокачивай Кузницу в Telegram-игре Crypto Secret Crystal, чтобы постепенно открывать легендарные топоры и молоты и выводить их в виде NFT на кошелёк TON — или сминти редкий инструмент прямо здесь на сайте, чтобы мгновенно ускорить добычу кристаллов в шахте!
-      </p>
-
-      <button class="btn-forge-up" id="forgeUpBtn" type="button">⚒ Прокачать Кузницу (+20 ур.)</button>
-      <button class="btn-crystals" id="mineCoinsBtn" type="button">💎 Добыть кристаллы (+500 монет)</button>
-      <div class="test-note">*Тест прогресса: открывает новые топоры и молоты в игре для вывода в NFT</div>
-
-      <div class="scale-box">
-        <div class="scale-head">
-          <span class="scale-label">ШКАЛА ОТКРЫТИЯ В КУЗНИЦЕ</span>
-          <span class="scale-lvl" id="scaleLvlText">Уровень: 1 / 100</span>
+      <!-- Right HUD Stats & TON Connect Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Mining Speed Pill (matches "⚒ 2.7 H" from screenshot) -->
+        <div class="hud-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-100" title="Текущая скорость добычи в игре с учётом NFT">
+          <span class="text-amber-400">⚒</span>
+          <span id="miningRateDisplay">2.7 H</span>
+          <span class="text-[11px] text-emerald-400 font-semibold hidden sm:inline">(+<span id="nftBonusDisplay">70</span>/10ч)</span>
         </div>
-        <div class="scale-nodes" id="scaleNodes"></div>
-        <div class="scale-tiers">
-          ✦ Ур. 1–20: +20 за 10 ч · Ур. 40–80: +50 за 10 ч · Ур. 100+: +120 за 10 ч
+
+        <!-- Gold Coins Pill (matches "🟡 300" from screenshot) -->
+        <div class="hud-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold text-yellow-300">
+          <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-600 inline-flex items-center justify-center text-[10px] text-amber-950 font-black">C</span>
+          <span id="goldBalanceDisplay">1 450</span>
+        </div>
+
+        <!-- TON Balance Pill (shown when connected) -->
+        <div id="tonBalancePill" class="hidden hud-pill px-3 py-1.5 rounded-full items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 border-sky-400/40">
+          <span class="text-sky-400">💎</span>
+          <span id="tonBalanceDisplay">12.50 TON</span>
+        </div>
+
+        <!-- Wallet Connection Controls -->
+        <div class="flex items-center gap-1.5">
+          <div id="ton-connect-btn-wrapper"></div>
+          <button id="demoWalletBtn" onclick="toggleDemoWallet()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 transition flex items-center gap-1.5">
+            <span>🔗</span>
+            <span id="demoWalletBtnText">Демо-кошелёк TON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- HERO BANNER: VAULT & MINE BRIDGE -->
+    <section class="wood-board slime-drip rounded-2xl p-4 sm:p-6 overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        
+        <!-- Left Description -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 border border-emerald-400/30 text-xs font-semibold text-emerald-300">
+            <span>⛏️</span>
+            <span>Единый арсенал: Telegram Mini App ↔ Сайт ↔ Блокчейн TON</span>
+          </div>
+          <h2 class="font-fantasy text-xl sm:text-3xl font-black text-amber-100 leading-tight">
+            Кузница Кристальных Топоров и Молотов
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-200/90 leading-relaxed max-w-2xl">
+            Прокачивай <strong>Кузницу</strong> в Telegram-игре <em>Crypto Secret Crystal</em>, чтобы постепенно открывать легендарные топоры и молоты и выводить их в виде <strong>NFT на кошелёк TON</strong> — или сминти редкий инструмент прямо здесь на сайте, чтобы мгновенно ускорить добычу кристаллов в шахте!
+          </p>
+
+          <!-- Interactive Level Simulator Bar (for testing gradual unlocking) -->
+          <div class="pt-2 flex flex-wrap items-center gap-2.5">
+            <button onclick="simulateLevelUp()" class="btn-gold px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+              <span>🔨</span>
+              <span>Прокачать Кузницу (+20 ур.)</span>
+            </button>
+            <button onclick="simulateMineGold()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-black/50 hover:bg-black/70 text-emerald-300 border border-emerald-500/35 transition flex items-center gap-1.5">
+              <span>💎</span>
+              <span>Добыть кристаллы (+500 монет)</span>
+            </button>
+            <span class="text-[11px] text-amber-200/80">
+              *Тест прогресса: открывает новые топоры в игре для вывода в NFT
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Progression Strip (inspired by screenshot #4: levels 1, 20, 40, 60, 80, 100) -->
+        <div class="lg:col-span-5 bg-black/55 border border-emerald-500/25 rounded-2xl p-3.5 sm:p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Шкала открытия в Кузнице</span>
+            <span class="text-xs font-semibold text-amber-300">Уровень: <strong id="stripLevelText">45</strong> / 100</span>
+          </div>
+
+          <div id="levelStripContainer" class="grid grid-cols-6 gap-1.5 sm:gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <p class="mt-2.5 text-[11px] text-emerald-100/75 text-center">
+            ✦ Ур. 1–20: +20 за 10 ч · Ур. 40–80: +50 за 10 ч · Ур. 100+: +120 за 10 ч
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS (Styled like the bottom dock bar in screenshots) -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="inline-flex p-1.5 rounded-2xl bg-[#101713] border border-emerald-500/30 shadow-lg shadow-black/50">
+        <button id="tabBtnShowcase" onclick="switchTab('showcase')" class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 slot-active text-emerald-200">
+          <span>🪓</span>
+          <span>Витрина NFT (Кузница)</span>
+        </button>
+        <button id="tabBtnInventory" onclick="switchTab('inventory')" class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 text-stone-300 hover:text-white">
+          <span>🎒</span>
+          <span>Инвентарь игрока</span>
+          <span id="inventoryCountBadge" class="px-2 py-0.5 text-[11px] rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40">2</span>
+        </button>
+        <button id="tabBtnGuide" onclick="switchTab('guide')" class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 text-stone-300 hover:text-white">
+          <span>📜</span>
+          <span>Связка с игрой</span>
+        </button>
+      </div>
+
+      <!-- Filter Pills (visible on Showcase tab) -->
+      <div id="showcaseFilters" class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">Все (8)</button>
+        <button onclick="setFilter('axe')" data-filter="axe" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">🪓 Топоры</button>
+        <button onclick="setFilter('hammer')" data-filter="hammer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">🔨 Молоты</button>
+        <button onclick="setFilter('ready')" data-filter="ready" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">✨ Доступны к открытию</button>
+        <button onclick="setFilter('owned')" data-filter="owned" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">💎 В кошельке</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: NFT SHOWCASE (ВИТРИНА) -->
+    <section id="viewShowcase" class="space-y-4">
+      <div id="nftGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Cards rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 2: PLAYER INVENTORY (ИНВЕНТАРЬ ИГРОКА) -->
+    <section id="viewInventory" class="hidden space-y-6">
+      
+      <!-- Wallet Status Banner -->
+      <div id="inventoryWalletBanner" class="wood-board rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0">
+            💎
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-100" id="invWalletTitle">Кошелёк TON не подключён</h3>
+            <p class="text-xs text-stone-300" id="invWalletSubtitle">
+              Подключите TON-кошелёк, чтобы синхронизировать NFT между сайтом и игрой Crypto Secret Crystal в Telegram.
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleDemoWallet()" id="invConnectActionBtn" class="btn-emerald px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0">
+          Подключить Демо-кошелёк TON
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Left Column: On-Chain TON Wallet NFTs (Active in Game) -->
+        <div class="bg-[#121915] border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-emerald-500/20 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-300 flex items-center gap-2">
+                <span>💎</span>
+                <span>В блокчейне TON (Активны в игре)</span>
+              </h3>
+              <p class="text-[11px] text-stone-400">Эти NFT находятся на вашем кошельке и автоматически дают бонус в Telegram Mini App</p>
+            </div>
+            <span id="onchainCount" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">0</span>
+          </div>
+
+          <div id="onchainList" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Unlocked In-Game (Ready to Withdraw / Mint to TON) -->
+        <div class="bg-[#121915] border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-amber-300 flex items-center gap-2">
+                <span>⚒️</span>
+                <span>Открыто в игре (Готовы к выводу в NFT)</span>
+              </h3>
+              <p class="text-[11px] text-stone-400">Заработаны за уровень Кузницы. Выведите их в TON, чтобы продавать на Getgems или хранить в кошельке</p>
+            </div>
+            <span id="ingameReadyCount" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">0</span>
+          </div>
+
+          <div id="ingameReadyList" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: HOW IT WORKS (PARCHMENT QUEST SCROLL) -->
+    <section id="viewGuide" class="hidden">
+      <div class="wood-board rounded-2xl p-4 sm:p-6">
+        <div class="parchment-box rounded-xl p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between border-b-2 border-[#8c6d3f]/40 pb-3">
+            <h3 class="font-fantasy text-xl sm:text-2xl font-black text-[#2c1d11]">
+              Свиток Архитектуры: Сайт ↔ Кошелёк TON ↔ Игра
+            </h3>
+            <span class="px-3 py-1 rounded-lg bg-[#2c1d11] text-[#f3e5ab] text-xs font-bold">TEP-62 & TON Connect</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-white/50 border border-[#8c6d3f]/50 space-y-2">
+              <div class="text-lg font-black text-[#5c3a21]">1. Сайт → Игра</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Игрок подключает TON-кошелёк на сайте и минтит NFT-топор или молот из единой коллекции <strong>CRYPTO SECRET CRYSTAL</strong>. При входе в Telegram Mini App бэкенд проверяет адрес через TonAPI и сразу активирует буст добычи.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/50 border border-[#8c6d3f]/50 space-y-2">
+              <div class="text-lg font-black text-[#5c3a21]">2. Игра → Вывод в NFT</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Достигая уровней Кузницы (ур. 1, 20, 40, 60, 80, 100), игрок открывает новые топоры в базе игры. Нажав <strong>«Вывести в NFT»</strong>, сервер подтверждает прогресс и минтит токен на кошелёк игрока.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/50 border border-[#8c6d3f]/50 space-y-2">
+              <div class="text-lg font-black text-[#5c3a21]">3. Торговля и Синхронизация</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Выведенный NFT можно выставить на <strong>Getgems</strong> или передать другу. Как только NFT покидает кошелёк старого владельца, бонус в игре переходит новому владельцу токена.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="main-tabs">
-      <button class="main-tab active" id="tabShowcaseBtn" type="button">⚒ Витрина NFT (Кузница)</button>
-      <button class="main-tab" id="tabInventoryBtn" type="button">
-        🎒 Инвентарь игрока <span class="inv-badge" id="invCountBadge">0</span>
-      </button>
-    </div>
+    <!-- LIVE SYNC & BLOCKCHAIN EVENT CONSOLE -->
+    <section class="bg-[#0b0f0d] border border-emerald-500/25 rounded-2xl p-3.5 sm:p-4">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2 text-xs font-bold text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Журнал синхронизации TON Indexer & Telegram Mini App</span>
+        </div>
+        <button onclick="clearEventLog()" class="text-[11px] text-stone-400 hover:text-stone-200 underline">Очистить</button>
+      </div>
+      <div id="eventLogConsole" class="font-mono text-[11px] sm:text-xs text-emerald-100/80 space-y-1 max-h-32 overflow-y-auto pr-1">
+        <!-- Logs populated via JS -->
+      </div>
+    </section>
 
-    <div class="filters-bar">
-      <button class="filter-chip active" data-filter="all" type="button">Все (6)</button>
-      <button class="filter-chip" data-filter="axe" type="button">⚒ Топоры</button>
-      <button class="filter-chip" data-filter="hammer" type="button">🔨 Молоты</button>
-      <button class="filter-chip" data-filter="available" type="button">✦ Доступны к открытию</button>
-      <button class="filter-chip" data-filter="wallet" type="button">💎 В кошельке</button>
-    </div>
+  </main>
 
-    <div class="cards-stack" id="cardsStack"></div>
+  <!-- MODAL FOR NFT INSPECTION / TRANSACTION CONFIRMATION -->
+  <div id="nftModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="wood-board slime-drip rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 relative">
+      <button onclick="closeModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 text-stone-300 hover:text-white flex items-center justify-center border border-white/15">✕</button>
+      <div id="modalBody" class="space-y-4"></div>
+    </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
-    const ITEMS = [
+    /**
+     * CRYPTO SECRET CRYSTAL — NFT Portal & Inventory State
+     * Simulates the bidirectional bridge between the Web Portal, TON Blockchain, and Telegram Mini App.
+     */
+
+    // Custom SVG Generator for Axes & Hammers inspired by Screenshot #4 (Levels 1, 20, 40, 60, 80, 100 + Warhammers)
+    function getWeaponSVG(type, themeColor, glowColor, crystalColor) {
+      if (type === 'axe') {
+        return `
+          <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 animate-weapon drop-shadow-[0_0_16px_${glowColor}]">
+            <defs>
+              <linearGradient id="blade_${themeColor.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="45%" stop-color="${themeColor}"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <linearGradient id="shaft_${themeColor.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b2313"/>
+                <stop offset="50%" stop-color="#6b4226"/>
+                <stop offset="100%" stop-color="#29170b"/>
+              </linearGradient>
+            </defs>
+            <!-- Wooden/Runic Handle -->
+            <rect x="56" y="18" width="8" height="88" rx="4" fill="url(#shaft_${themeColor.replace('#','')})" stroke="#1a0f07" stroke-width="2"/>
+            <!-- Leather Wraps -->
+            <path d="M55 72 L65 76 M55 80 L65 84 M55 88 L65 92" stroke="#92400e" stroke-width="2.5"/>
+            <!-- Double Axe Blades -->
+            <path d="M56 30 C36 22, 22 32, 22 48 C22 64, 36 72, 56 62 Z" fill="url(#blade_${themeColor.replace('#','')})" stroke="#0f172a" stroke-width="2"/>
+            <path d="M64 30 C84 22, 98 32, 98 48 C98 64, 84 72, 64 62 Z" fill="url(#blade_${themeColor.replace('#','')})" stroke="#0f172a" stroke-width="2"/>
+            <!-- Glowing Edge Highlights -->
+            <path d="M25 35 C21 43, 21 53, 25 60" stroke="${crystalColor}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M95 35 C99 43, 99 53, 95 60" stroke="${crystalColor}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Center Crystal Core -->
+            <polygon points="60,36 67,47 60,58 53,47" fill="${crystalColor}" stroke="#ffffff" stroke-width="1.2"/>
+            <!-- Pommel Crystal -->
+            <polygon points="60,104 65,110 60,115 55,110" fill="${crystalColor}"/>
+          </svg>
+        `;
+      } else {
+        // Heavy Crystal Warhammer (Молот)
+        return `
+          <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 animate-weapon drop-shadow-[0_0_16px_${glowColor}]">
+            <defs>
+              <linearGradient id="hammerHead_${themeColor.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0"/>
+                <stop offset="50%" stop-color="${themeColor}"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <!-- Reinforced Handle -->
+            <rect x="55" y="16" width="10" height="90" rx="4" fill="#452715" stroke="#1c0f07" stroke-width="2"/>
+            <rect x="54" y="68" width="12" height="24" rx="2" fill="#78350f" stroke="#271605" stroke-width="1.5"/>
+            <!-- Massive Hammer Head -->
+            <rect x="24" y="26" width="72" height="34" rx="6" fill="url(#hammerHead_${themeColor.replace('#','')})" stroke="#0f172a" stroke-width="2.5"/>
+            <!-- Side Crystal Impact Plates -->
+            <polygon points="24,28 15,35 15,51 24,58" fill="${crystalColor}" stroke="#ffffff" stroke-width="1"/>
+            <polygon points="96,28 105,35 105,51 96,58" fill="${crystalColor}" stroke="#ffffff" stroke-width="1"/>
+            <!-- Runic Core -->
+            <polygon points="60,31 69,43 60,55 51,43" fill="${crystalColor}" stroke="#fef08a" stroke-width="1.5"/>
+            <!-- Top Spike -->
+            <polygon points="60,12 66,26 54,26" fill="${themeColor}" stroke="#0f172a" stroke-width="1.5"/>
+          </svg>
+        `;
+      }
+    }
+
+    // Master Catalog of Axes & Hammers (aligned with game screenshots)
+    const NFT_CATALOG = [
       {
-        id: "axe-1",
-        kind: "axe",
-        kindLabel: "Топор · Ур. 1",
-        name: "Рунный Секач Шахтёра",
-        desc: "Стартовый инструмент из подземной штольни. Надёжно откалывает первые кристаллы.",
+        id: 'axe_lvl_1',
+        name: 'Железный Топор Шахтёра',
+        type: 'axe',
+        typeLabel: 'Топор',
         reqLevel: 1,
-        rarity: "Обычный",
-        rarityClass: "r-common",
-        rateAdd: 0.3,
-        bonusText: "+20 за 10 ч",
-        img: "./axe-1.png"
+        rarity: 'Обычный',
+        rarityColor: 'text-stone-300 border-stone-400/40 bg-stone-500/15',
+        bonusPer10h: 20,
+        priceTon: 0.5,
+        themeColor: '#94a3b8',
+        glowColor: 'rgba(148,163,184,0.45)',
+        crystalColor: '#cbd5e1',
+        description: 'Базовый кованый топор из первой шахты Crypto Secret. Ускоряет раскол фиолетовых кристаллов.'
       },
       {
-        id: "axe-20",
-        kind: "axe",
-        kindLabel: "Топор · Ур. 20",
-        name: "Двулезвийный Топор Глубин",
-        desc: "Закалён в горне Кузницы 20-го уровня. Высекает самородки при каждом ударе.",
+        id: 'axe_lvl_20',
+        name: 'Бронзовый Секач Глубин',
+        type: 'axe',
+        typeLabel: 'Топор',
         reqLevel: 20,
-        rarity: "Необычный",
-        rarityClass: "r-uncommon",
-        rateAdd: 0.7,
-        bonusText: "+35 за 10 ч",
-        img: "./axe-20.png"
+        rarity: 'Необычный',
+        rarityColor: 'text-amber-300 border-amber-400/40 bg-amber-500/15',
+        bonusPer10h: 35,
+        priceTon: 1.2,
+        themeColor: '#d97706',
+        glowColor: 'rgba(217,119,6,0.5)',
+        crystalColor: '#fbbf24',
+        description: 'Закалён в горне Кузницы 20-го уровня. Высекает золотые самородки при каждом ударе.'
       },
       {
-        id: "axe-40",
-        kind: "axe",
-        kindLabel: "Топор · Ур. 40",
-        name: "Изумрудный Секир Кристаллов",
-        desc: "Напитан энергией зелёных кристаллов шахты и ускоряет добычу редких жил.",
+        id: 'axe_lvl_40',
+        name: 'Изумрудный Топор Слизи',
+        type: 'axe',
+        typeLabel: 'Топор',
         reqLevel: 40,
-        rarity: "Редкий",
-        rarityClass: "r-rare",
-        rateAdd: 1.4,
-        bonusText: "+50 за 10 ч",
-        img: "./axe-40.png"
+        rarity: 'Редкий',
+        rarityColor: 'text-emerald-300 border-emerald-400/50 bg-emerald-500/20',
+        bonusPer10h: 50,
+        priceTon: 2.5,
+        themeColor: '#22c55e',
+        glowColor: 'rgba(74,222,128,0.65)',
+        crystalColor: '#4ade80',
+        description: 'Пропитан токсичным изумрудным нектаром подземелий. Открывается на 40 уровне Кузницы.'
       },
       {
-        id: "axe-60",
-        kind: "axe",
-        kindLabel: "Топор · Ур. 60",
-        name: "Клинок Бездны Кузницы",
-        desc: "Тёмное лезвие с магическим свечением для пробивания плотных пород.",
+        id: 'hammer_crystal_50',
+        name: 'Аметистовый Молот Рудокопа',
+        type: 'hammer',
+        typeLabel: 'Молот',
+        reqLevel: 50,
+        rarity: 'Редкий',
+        rarityColor: 'text-purple-300 border-purple-400/50 bg-purple-500/20',
+        bonusPer10h: 65,
+        priceTon: 3.2,
+        themeColor: '#9333ea',
+        glowColor: 'rgba(168,85,247,0.65)',
+        crystalColor: '#c084fc',
+        description: 'Тяжёлый двуручный молот с ядром из фиолетового кристалла. Дробит породу с двойной силой.'
+      },
+      {
+        id: 'axe_lvl_60',
+        name: 'Топор Тёмного Хранилища',
+        type: 'axe',
+        typeLabel: 'Топор',
         reqLevel: 60,
-        rarity: "Эпический",
-        rarityClass: "r-epic",
-        rateAdd: 2.5,
-        bonusText: "+75 за 10 ч",
-        img: "./axe-60.png"
+        rarity: 'Эпический',
+        rarityColor: 'text-teal-300 border-teal-400/50 bg-teal-500/20',
+        bonusPer10h: 80,
+        priceTon: 4.5,
+        themeColor: '#0d9488',
+        glowColor: 'rgba(45,212,191,0.6)',
+        crystalColor: '#5eead4',
+        description: 'Выкован из древних шестерён гермодвери подземного бункера Crypto Secret.'
       },
       {
-        id: "axe-80",
-        kind: "axe",
-        kindLabel: "Топор · Ур. 80",
-        name: "Ледяной Топор Вечной Мерзлоты",
-        desc: "Морозный артефакт глубин, усиливающий выход кристаллов на высоких уровнях.",
+        id: 'axe_lvl_80',
+        name: 'Ледяной Колун Вечной Мерзлоты',
+        type: 'axe',
+        typeLabel: 'Топор',
         reqLevel: 80,
-        rarity: "Легендарный",
-        rarityClass: "r-legendary",
-        rateAdd: 4.2,
-        bonusText: "+95 за 10 ч",
-        img: "./axe-80.png"
+        rarity: 'Эпический',
+        rarityColor: 'text-sky-300 border-sky-400/50 bg-sky-500/20',
+        bonusPer10h: 100,
+        priceTon: 6.0,
+        themeColor: '#0284c7',
+        glowColor: 'rgba(56,189,248,0.7)',
+        crystalColor: '#7dd3fc',
+        description: 'Сияет холодным пламенем голубых кристаллов. Сокращает время заполнения Склада.'
       },
       {
-        id: "axe-100",
-        kind: "hammer",
-        kindLabel: "Молот · Ур. 100",
-        name: "Огненный Молот Титана",
-        desc: "Вершина кузнечного мастерства на 100 уровне. Сокрушает любые кристальные глыбы.",
+        id: 'axe_lvl_100',
+        name: 'Демонический Топор Повелителя Шахты',
+        type: 'axe',
+        typeLabel: 'Топор',
         reqLevel: 100,
-        rarity: "Мифический",
-        rarityClass: "r-mythic",
-        rateAdd: 7.5,
-        bonusText: "+120 за 10 ч",
-        img: "./axe-100.png"
+        rarity: 'Легендарный',
+        rarityColor: 'text-rose-300 border-rose-500/50 bg-rose-500/20',
+        bonusPer10h: 140,
+        priceTon: 9.5,
+        themeColor: '#e11d48',
+        glowColor: 'rgba(244,63,94,0.75)',
+        crystalColor: '#fb7185',
+        description: 'Вершина мастерства Кузницы 100-го уровня. Высший множитель добычи монет и кристаллов.'
+      },
+      {
+        id: 'hammer_titan_120',
+        name: 'Молот Титана Секретного Кристалла',
+        type: 'hammer',
+        typeLabel: 'Молот',
+        reqLevel: 120,
+        rarity: 'Мифический',
+        rarityColor: 'text-yellow-300 border-yellow-400/60 bg-yellow-500/20',
+        bonusPer10h: 180,
+        priceTon: 14.0,
+        themeColor: '#eab308',
+        glowColor: 'rgba(250,204,21,0.75)',
+        crystalColor: '#fef08a',
+        description: 'Эксклюзивный NFT-молот из сокровищницы хранителей. Даёт максимальный буст в Mini App.'
       }
     ];
 
-    const STORE_KEY = "csc_forge_portal_state_v3";
+    // Application State
     let state = {
-      forgeLevel: 1,
-      coins: 1450,
-      minted: [],
-      demoWallet: false,
-      tab: "showcase",
-      filter: "all"
+      walletConnected: false,
+      walletAddress: '',
+      tonBalance: 12.50,
+      forgeLevel: 45, // Starting at Lvl 45 so Lvl 1, 20, 40 are already unlocked in-game!
+      goldCoins: 1450,
+      currentTab: 'showcase',
+      currentFilter: 'all',
+      // IDs of NFTs already minted on-chain in user's TON wallet
+      onChainOwned: ['axe_lvl_1'],
+      // IDs of items unlocked in-game (by forgeLevel) that haven't been minted to NFT yet
+      inGameUnlocked: ['axe_lvl_20', 'axe_lvl_40']
     };
 
-    try {
-      const raw = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (raw) state = { ...state, ...raw };
-    } catch (_) {}
+    let tonConnectUI = null;
 
-    function save() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    // Initialize TON Connect UI gracefully
+    function initTonConnect() {
+      try {
+        if (window.TON_CONNECT_UI) {
+          tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+            manifestUrl: 'https://ton-connect.github.io/demo-dapp-with-react-ui/tonconnect-manifest.json',
+            buttonRootId: 'ton-connect-btn-wrapper'
+          });
+
+          tonConnectUI.onStatusChange(wallet => {
+            if (wallet && wallet.account) {
+              const rawAddr = wallet.account.address;
+              const shortAddr = rawAddr.slice(0, 4) + '...' + rawAddr.slice(-4);
+              state.walletConnected = true;
+              state.walletAddress = shortAddr;
+              addLog(`TON Connect: подключён реальный кошелёк ${shortAddr}`);
+              showToast('Кошелёк TON успешно подключён!', 'emerald');
+              renderAll();
+            } else if (!state.walletAddress.startsWith('UQDemo')) {
+              state.walletConnected = false;
+              state.walletAddress = '';
+              renderAll();
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('TON Connect UI fallback active:', err);
+      }
     }
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => { el.style.display = "none"; }, 2500);
+    // Toggle Demo Wallet for instant testing in preview
+    function toggleDemoWallet() {
+      if (state.walletConnected) {
+        state.walletConnected = false;
+        state.walletAddress = '';
+        addLog('Кошелёк отключён от портала.');
+        showToast('Кошелёк отключён', 'amber');
+      } else {
+        state.walletConnected = true;
+        state.walletAddress = 'UQDemo...7xK9';
+        addLog('Синхронизация с TON Indexer: найден кошелёк UQDemo...7xK9 (баланс 12.50 TON)');
+        showToast('Демо-кошелёк TON подключён! Инвентарь синхронизирован.', 'emerald');
+      }
+      renderAll();
     }
 
-    function hasWallet() {
-      return state.demoWallet || Boolean(window.tonConnectUI && window.tonConnectUI.wallet);
+    // Calculate total mining boost from owned on-chain NFTs + in-game unlocked items
+    function calculateStats() {
+      let nftBonus = 0;
+      state.onChainOwned.forEach(id => {
+        const item = NFT_CATALOG.find(x => x.id === id);
+        if (item) nftBonus += item.bonusPer10h;
+      });
+      state.inGameUnlocked.forEach(id => {
+        const item = NFT_CATALOG.find(x => x.id === id);
+        if (item) nftBonus += item.bonusPer10h;
+      });
+      const rateH = (1.5 + nftBonus / 55).toFixed(1);
+      return { nftBonus, rateH };
     }
 
-    window.claimNft = function (id) {
-      if (!hasWallet()) {
-        toast("Подключи кошелёк TON или «Демо-кошелёк TON»");
+    // Simulate Forge Level Up (+20 levels)
+    function simulateLevelUp() {
+      if (state.forgeLevel >= 120) {
+        showToast('Достигнут максимальный 120 уровень Кузницы!', 'amber');
         return;
       }
-      const item = ITEMS.find((x) => x.id === id);
+      state.forgeLevel = Math.min(120, state.forgeLevel + 20);
+      let newlyUnlocked = [];
+
+      NFT_CATALOG.forEach(item => {
+        if (
+          item.reqLevel <= state.forgeLevel &&
+          !state.onChainOwned.includes(item.id) &&
+          !state.inGameUnlocked.includes(item.id)
+        ) {
+          state.inGameUnlocked.push(item.id);
+          newlyUnlocked.push(item.name);
+        }
+      });
+
+      addLog(`Кузница улучшена до ур. ${state.forgeLevel}.`);
+      if (newlyUnlocked.length > 0) {
+        addLog(`В игре открыты новые предметы для вывода в NFT: ${newlyUnlocked.join(', ')}`);
+        showToast(`Открыто в игре: ${newlyUnlocked[0]}! Можно вывести в NFT.`, 'emerald');
+      } else {
+        showToast(`Кузница прокачана до уровня ${state.forgeLevel}!`, 'gold');
+      }
+      renderAll();
+    }
+
+    // Simulate Mining Gold Coins
+    function simulateMineGold() {
+      state.goldCoins += 500;
+      addLog('Добыча в шахте: +500 монет начислено на склад.');
+      showToast('+500 монет добыто в шахте!', 'gold');
+      renderAll();
+    }
+
+    // Action 1: Mint directly on the Website (Site -> Wallet -> Game)
+    function mintOnWebsite(itemId) {
+      if (!state.walletConnected) {
+        showToast('Сначала подключите TON кошелёк (или нажмите Демо-кошелёк)!', 'amber');
+        return;
+      }
+      const item = NFT_CATALOG.find(x => x.id === itemId);
       if (!item) return;
-      if (state.forgeLevel < item.reqLevel) {
-        toast(`Откроется на ${item.reqLevel} уровне Кузницы`);
+
+      if (state.tonBalance < item.priceTon) {
+        showToast('Недостаточно TON на балансе кошелька', 'amber');
         return;
       }
-      if (!state.minted.includes(id)) {
-        state.minted.push(id);
-        save();
-        render();
-        toast(`«${item.name}» выведен в NFT и добавлен в инвентарь`);
+
+      state.tonBalance = +(state.tonBalance - item.priceTon).toFixed(2);
+      if (!state.onChainOwned.includes(item.id)) {
+        state.onChainOwned.push(item.id);
       }
-    };
+      // Remove from inGameUnlocked if it was waiting there
+      state.inGameUnlocked = state.inGameUnlocked.filter(id => id !== item.id);
 
-    window.sellNft = function (id) {
-      state.minted = state.minted.filter((x) => x !== id);
-      state.coins += 250;
-      save();
-      render();
-      toast("NFT передан из кошелька (+250 монет, скорость пересчитана)");
-    };
+      addLog(`MINT TX [TON]: Сминчен NFT «${item.name}» за ${item.priceTon} TON → Отправлено в Telegram Mini App (+${item.bonusPer10h}/10ч).`);
+      showToast(`NFT «${item.name}» сминчен и добавлен в игру!`, 'emerald');
+      renderAll();
+    }
 
-    function renderTopAndForge() {
-      document.getElementById("hdrForgeLvl").textContent = `Кузница ур. ${state.forgeLevel}`;
-      document.getElementById("scaleLvlText").textContent = `Уровень: ${state.forgeLevel} / 100`;
-      document.getElementById("hdrCoins").textContent = state.coins.toLocaleString("ru-RU");
-      document.getElementById("invCountBadge").textContent = state.minted.length;
+    // Action 2: Withdraw / Claim In-Game Unlocked Item to TON NFT (Game -> Wallet -> Site)
+    function withdrawToNFT(itemId) {
+      if (!state.walletConnected) {
+        showToast('Подключите TON кошелёк для вывода предмета в NFT!', 'amber');
+        return;
+      }
+      const item = NFT_CATALOG.find(x => x.id === itemId);
+      if (!item) return;
 
-      const rate = ITEMS
-        .filter((x) => state.minted.includes(x.id))
-        .reduce((acc, x) => acc + x.rateAdd, 0);
-      document.getElementById("hdrRate").textContent = `${rate.toFixed(1)} H`;
+      state.inGameUnlocked = state.inGameUnlocked.filter(id => id !== item.id);
+      if (!state.onChainOwned.includes(item.id)) {
+        state.onChainOwned.push(item.id);
+      }
 
-      const demoBtn = document.getElementById("demoWalletBtn");
-      demoBtn.classList.toggle("active", state.demoWallet);
-      demoBtn.textContent = state.demoWallet ? "✓ Демо-кошелёк TON" : "🔗 Демо-кошелёк TON";
+      addLog(`CLAIM TX [Game → TON]: Предмет «${item.name}» выведен из игры в блокчейн TON на адрес ${state.walletAddress}.`);
+      showToast(`«${item.name}» успешно выведен в ваш TON кошелёк!`, 'emerald');
+      renderAll();
+    }
 
-      document.getElementById("scaleNodes").innerHTML = ITEMS.map((item, idx) => {
-        const unlocked = state.forgeLevel >= item.reqLevel;
+    // Action 3: Simulate Selling / Transferring NFT on Getgems (demonstrates sync removal in game)
+    function simulateSellNFT(itemId) {
+      const item = NFT_CATALOG.find(x => x.id === itemId);
+      if (!item) return;
+
+      state.onChainOwned = state.onChainOwned.filter(id => id !== item.id);
+      const sellReward = +(item.priceTon * 0.9).toFixed(2);
+      state.tonBalance = +(state.tonBalance + sellReward).toFixed(2);
+
+      addLog(`MARKET SYNC: NFT «${item.name}» продан на Getgems (+${sellReward} TON). Бонус +${item.bonusPer10h}/10ч снят в игре.`);
+      showToast(`NFT продан за ${sellReward} TON. Инвентарь игры обновлён!`, 'amber');
+      closeModal();
+      renderAll();
+    }
+
+    // Open Inspection Modal
+    function openItemModal(itemId) {
+      const item = NFT_CATALOG.find(x => x.id === itemId);
+      if (!item) return;
+
+      const isOwned = state.onChainOwned.includes(item.id);
+      const isReady = state.inGameUnlocked.includes(item.id);
+
+      let statusHTML = '';
+      if (isOwned) {
+        statusHTML = `
+          <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 space-y-1">
+            <div class="font-bold">💎 Статус: В вашем кошельке TON</div>
+            <div>Бонус +${item.bonusPer10h} за 10 ч активен в Telegram Mini App.</div>
+          </div>
+          <button onclick="simulateSellNFT('${item.id}')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 transition">
+            Симулировать продажу на Getgems (+${(item.priceTon * 0.9).toFixed(2)} TON)
+          </button>
+        `;
+      } else if (isReady) {
+        statusHTML = `
+          <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs text-amber-200 space-y-1">
+            <div class="font-bold">⚒️ Статус: Открыто в Кузнице (Ур. ${item.reqLevel})</div>
+            <div>Готово к бесплатному выводу в блокчейн TON (оплата только газа сети).</div>
+          </div>
+          <button onclick="withdrawToNFT('${item.id}'); closeModal();" class="w-full btn-gold py-2.5 rounded-xl text-xs sm:text-sm font-extrabold">
+            Вывести из игры в NFT (TON)
+          </button>
+        `;
+      } else {
+        statusHTML = `
+          <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-400/40 text-xs text-purple-200 space-y-1">
+            <div class="font-bold">🔒 Требуется Кузница ур. ${item.reqLevel} (сейчас ур. ${state.forgeLevel})</div>
+            <div>Вы можете не ждать прокачки и сминтить NFT сразу на сайте за ${item.priceTon} TON.</div>
+          </div>
+          <button onclick="mintOnWebsite('${item.id}'); closeModal();" class="w-full btn-emerald py-2.5 rounded-xl text-xs sm:text-sm font-extrabold">
+            Сминтить на сайте за ${item.priceTon} TON
+          </button>
+        `;
+      }
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${item.rarityColor}">${item.rarity}</span>
+          <span class="text-xs text-stone-400">${item.typeLabel} · Ур. ${item.reqLevel}</span>
+        </div>
+        <h3 class="font-fantasy text-xl font-black text-amber-100">${item.name}</h3>
+        <div class="bg-black/60 border border-white/10 rounded-2xl py-4 flex items-center justify-center">
+          ${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}
+        </div>
+        <p class="text-xs text-stone-300 leading-relaxed">${item.description}</p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-black/50 border border-white/10">
+            <div class="text-stone-400">Бонус добычи</div>
+            <div class="font-extrabold text-emerald-400">+${item.bonusPer10h} за 10 ч</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/50 border border-white/10">
+            <div class="text-stone-400">Стандарт TON</div>
+            <div class="font-extrabold text-sky-300">TEP-62 NFT</div>
+          </div>
+        </div>
+        ${statusHTML}
+      `;
+
+      const modal = document.getElementById('nftModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('nftModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+
+      const tabs = {
+        showcase: { btn: 'tabBtnShowcase', view: 'viewShowcase' },
+        inventory: { btn: 'tabBtnInventory', view: 'viewInventory' },
+        guide: { btn: 'tabBtnGuide', view: 'viewGuide' }
+      };
+
+      Object.keys(tabs).forEach(key => {
+        const btn = document.getElementById(tabs[key].btn);
+        const view = document.getElementById(tabs[key].view);
+        if (key === tabName) {
+          btn.classList.add('slot-active', 'text-emerald-200');
+          btn.classList.remove('text-stone-300');
+          view.classList.remove('hidden');
+        } else {
+          btn.classList.remove('slot-active', 'text-emerald-200');
+          btn.classList.add('text-stone-300');
+          view.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('showcaseFilters').style.display = tabName === 'showcase' ? 'flex' : 'none';
+      renderAll();
+    }
+
+    // Filter Showcase
+    function setFilter(filterName) {
+      state.currentFilter = filterName;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filterName) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40';
+        }
+      });
+      renderShowcase();
+    }
+
+    // Render Top Level Strip (matching screenshot #4: 1, 20, 40, 60, 80, 100)
+    function renderLevelStrip() {
+      const milestones = [1, 20, 40, 60, 80, 100];
+      const container = document.getElementById('levelStripContainer');
+      document.getElementById('stripLevelText').textContent = state.forgeLevel;
+
+      container.innerHTML = milestones.map(lvl => {
+        const item = NFT_CATALOG.find(x => x.reqLevel === lvl) || NFT_CATALOG[0];
+        const unlocked = state.forgeLevel >= lvl || state.onChainOwned.includes(item.id);
         return `
-          <div class="scale-node ${item.rarityClass} ${unlocked ? "unlocked" : ""}" onclick="toast('${item.name} — ${item.rarity}')">
-            <img src="${item.img}" alt="${item.name}" style="animation-delay:${(idx * 0.35).toFixed(2)}s" />
-            <span>${item.reqLevel}</span>
+          <div onclick="openItemModal('${item.id}')" class="cursor-pointer rounded-xl p-1.5 border transition flex flex-col items-center justify-between ${unlocked ? 'slot-active' : 'bg-[#0e1411] border-white/10 opacity-55 hover:opacity-90'}">
+            <div class="w-9 h-9 flex items-center justify-center">
+              <div class="scale-[0.34] origin-center">
+                ${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold ${unlocked ? 'text-emerald-300' : 'text-stone-400'}">${lvl}</span>
           </div>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function getFilteredItems() {
-      let list = state.tab === "inventory"
-        ? ITEMS.filter((x) => state.minted.includes(x.id))
-        : [...ITEMS];
+    // Render NFT Showcase Grid
+    function renderShowcase() {
+      const grid = document.getElementById('nftGrid');
+      const filtered = NFT_CATALOG.filter(item => {
+        const isOwned = state.onChainOwned.includes(item.id);
+        const isReady = state.inGameUnlocked.includes(item.id);
+        if (state.currentFilter === 'axe') return item.type === 'axe';
+        if (state.currentFilter === 'hammer') return item.type === 'hammer';
+        if (state.currentFilter === 'ready') return isReady;
+        if (state.currentFilter === 'owned') return isOwned;
+        return true;
+      });
 
-      if (state.filter === "axe") list = list.filter((x) => x.kind === "axe");
-      if (state.filter === "hammer") list = list.filter((x) => x.kind === "hammer");
-      if (state.filter === "available") list = list.filter((x) => state.forgeLevel >= x.reqLevel && !state.minted.includes(x.id));
-      if (state.filter === "wallet") list = list.filter((x) => state.minted.includes(x.id));
-      return list;
-    }
-
-    function renderCards() {
-      const stack = document.getElementById("cardsStack");
-      const list = getFilteredItems();
-
-      if (!list.length) {
-        stack.innerHTML = `
-          <div class="nft-card" style="text-align:center; color:var(--muted);">
-            Пока нет предметов по выбранному фильтру. Прокачай Кузницу или выведи открытый инструмент в NFT.
-          </div>
-        `;
-        return;
-      }
-
-      stack.innerHTML = list.map((item, idx) => {
-        const unlocked = state.forgeLevel >= item.reqLevel;
-        const inWallet = state.minted.includes(item.id);
+      grid.innerHTML = filtered.map(item => {
+        const isOwned = state.onChainOwned.includes(item.id);
+        const isReady = state.inGameUnlocked.includes(item.id);
         const progressPct = Math.min(100, Math.round((state.forgeLevel / item.reqLevel) * 100));
 
-        const statusLabel = inWallet
-          ? "💎 В кошельке TON"
-          : unlocked
-            ? "✦ Открыто в игре!"
-            : `🔒 Откроется на ${item.reqLevel} ур.`;
+        let cardBorder = 'border-white/10';
+        let statusBadge = `<span class="text-[11px] font-semibold text-stone-400">🔒 Ур. Кузницы ${item.reqLevel}</span>`;
+        let actionBtn = `
+          <button onclick="mintOnWebsite('${item.id}')" class="w-full btn-emerald py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>💎</span>
+            <span>Сминтить NFT (${item.priceTon} TON)</span>
+          </button>
+        `;
 
-        let actionBlock = "";
-        if (inWallet) {
-          actionBlock = `
-            <button class="btn-claim-nft" type="button" disabled>✓ Выведено в NFT (TON)</button>
-            <button class="btn-sell-nft" type="button" onclick="sellNft('${item.id}')">Продать / Выгрузить из кошелька</button>
+        if (isOwned) {
+          cardBorder = 'border-emerald-400/60 shadow-[0_0_20px_rgba(74,222,128,0.18)]';
+          statusBadge = `<span class="text-[11px] font-bold text-emerald-300">✅ В кошельке TON</span>`;
+          actionBtn = `
+            <button onclick="openItemModal('${item.id}')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 transition">
+              Активен в игре · Детали
+            </button>
           `;
-        } else if (unlocked) {
-          actionBlock = `
-            <button class="btn-claim-nft" type="button" onclick="claimNft('${item.id}')">⚒ Вывести в NFT (TON)</button>
-          `;
-        } else {
-          actionBlock = `
-            <button class="btn-claim-nft" type="button" disabled>Нужен ${item.reqLevel} уровень Кузницы</button>
+        } else if (isReady) {
+          cardBorder = 'border-amber-400/60 shadow-[0_0_20px_rgba(250,204,21,0.18)]';
+          statusBadge = `<span class="text-[11px] font-bold text-amber-300">✨ Открыто в игре!</span>`;
+          actionBtn = `
+            <button onclick="withdrawToNFT('${item.id}')" class="w-full btn-gold py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span>⚒️</span>
+              <span>Вывести в NFT (TON)</span>
+            </button>
           `;
         }
 
         return `
-          <article class="nft-card ${item.rarityClass}">
-            <div class="nft-top-tags">
-              <span class="rarity-pill">${item.rarity}</span>
-              <span class="status-pill ${unlocked || inWallet ? "" : "locked"}">${statusLabel}</span>
+          <article class="bg-[#131a16] border ${cardBorder} rounded-2xl p-4 flex flex-col justify-between transition hover:-translate-y-1">
+            <div>
+              <!-- Card Top Header -->
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${item.rarityColor}">
+                  ${item.rarity}
+                </span>
+                ${statusBadge}
+              </div>
+
+              <!-- Weapon Illustration Box -->
+              <div onclick="openItemModal('${item.id}')" class="cursor-pointer relative h-40 rounded-xl bg-gradient-to-b from-[#0b100d] to-[#17211c] border border-white/10 flex items-center justify-center overflow-hidden mb-3 group">
+                <div class="absolute inset-0 opacity-30 group-hover:opacity-50 transition" style="background: radial-gradient(circle at center, ${item.glowColor}, transparent 70%);"></div>
+                ${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-[10px] font-bold text-stone-300 border border-white/10">
+                  ${item.typeLabel} · Ур. ${item.reqLevel}
+                </span>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="font-bold text-sm sm:text-base text-amber-100 mb-1 leading-snug">${item.name}</h3>
+              <p class="text-[11px] text-stone-400 line-clamp-2 mb-3">${item.description}</p>
             </div>
 
-            <div class="nft-art-box">
-              <img src="${item.img}" alt="${item.name}" style="animation-delay:${(idx * 0.45).toFixed(2)}s" />
-              <span class="type-tag">${item.kindLabel}</span>
-            </div>
+            <div class="space-y-3">
+              <!-- Mining Bonus & Progress Bar -->
+              <div class="bg-black/45 rounded-xl p-2.5 border border-white/5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-stone-400">Бонус в шахте:</span>
+                  <span class="font-extrabold text-emerald-400">+${item.bonusPer10h} за 10 ч</span>
+                </div>
+                <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300 ${isOwned || isReady ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${isOwned ? 100 : progressPct}%"></div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-stone-400">
+                  <span>Прогресс Кузницы</span>
+                  <span>${isOwned ? 'Сминчен' : `${Math.min(state.forgeLevel, item.reqLevel)} / ${item.reqLevel} ур.`}</span>
+                </div>
+              </div>
 
-            <div class="nft-name">${item.name}</div>
-            <div class="nft-desc">${item.desc}</div>
-
-            <div class="meta-line">
-              <span style="color:var(--muted)">Бонус в шахте:</span>
-              <span class="gold-val">${item.bonusText} (+${item.rateAdd.toFixed(1)} H)</span>
+              <!-- Action Button -->
+              ${actionBtn}
             </div>
-            <div class="meta-line">
-              <span style="color:var(--muted)">Прогресс Кузницы</span>
-              <span>${Math.min(state.forgeLevel, item.reqLevel)} / ${item.reqLevel} ур.</span>
-            </div>
-            <div class="prog-track">
-              <div class="prog-fill" style="width:${progressPct}%"></div>
-            </div>
-
-            ${actionBlock}
           </article>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function render() {
-      renderTopAndForge();
-      renderCards();
+    // Render Player Inventory Tab
+    function renderInventory() {
+      const invTitle = document.getElementById('invWalletTitle');
+      const invSub = document.getElementById('invWalletSubtitle');
+      const invBtn = document.getElementById('invConnectActionBtn');
+
+      if (state.walletConnected) {
+        invTitle.textContent = `Подключён кошелёк: ${state.walletAddress}`;
+        invSub.textContent = `Баланс: ${state.tonBalance} TON · Все NFT из коллекции CRYPTO SECRET CRYSTAL синхронизированы с @miner_tg.`;
+        invBtn.textContent = 'Отключить кошелёк';
+        invBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-black/60 text-stone-200 border border-white/20 shrink-0';
+      } else {
+        invTitle.textContent = 'Кошелёк TON не подключён';
+        invSub.textContent = 'Подключите TON-кошелёк, чтобы видеть свои ончейн-NFT и выводить заработанные топоры из игры.';
+        invBtn.textContent = 'Подключить Демо-кошелёк TON';
+        invBtn.className = 'btn-emerald px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0';
+      }
+
+      // 1. On-chain Owned List
+      const onchainList = document.getElementById('onchainList');
+      document.getElementById('onchainCount').textContent = state.onChainOwned.length;
+
+      if (state.onChainOwned.length === 0) {
+        onchainList.innerHTML = `<div class="p-6 text-center text-xs text-stone-400 border border-dashed border-white/10 rounded-xl">У вас пока нет сминченных NFT в кошельке TON.</div>`;
+      } else {
+        onchainList.innerHTML = state.onChainOwned.map(id => {
+          const item = NFT_CATALOG.find(x => x.id === id);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black/50 border border-emerald-500/25">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-[#0e1512] border border-emerald-400/30 flex items-center justify-center shrink-0">
+                  <div class="scale-[0.42]">${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}</div>
+                </div>
+                <div>
+                  <div class="text-xs sm:text-sm font-extrabold text-amber-100">${item.name}</div>
+                  <div class="text-[11px] text-emerald-400 font-semibold">Активен в игре · +${item.bonusPer10h} за 10 ч</div>
+                </div>
+              </div>
+              <button onclick="openItemModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 shrink-0">
+                Управление
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. In-Game Unlocked Ready to Withdraw List
+      const ingameList = document.getElementById('ingameReadyList');
+      document.getElementById('ingameReadyCount').textContent = state.inGameUnlocked.length;
+
+      if (state.inGameUnlocked.length === 0) {
+        ingameList.innerHTML = `<div class="p-6 text-center text-xs text-stone-400 border border-dashed border-white/10 rounded-xl">Нет предметов, ожидающих вывода. Прокачайте Кузницу (+20 ур.), чтобы открыть новые!</div>`;
+      } else {
+        ingameList.innerHTML = state.inGameUnlocked.map(id => {
+          const item = NFT_CATALOG.find(x => x.id === id);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black/50 border border-amber-500/25">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-[#18140c] border border-amber-400/30 flex items-center justify-center shrink-0">
+                  <div class="scale-[0.42]">${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}</div>
+                </div>
+                <div>
+                  <div class="text-xs sm:text-sm font-extrabold text-amber-100">${item.name}</div>
+                  <div class="text-[11px] text-amber-300">Открыто на ур. ${item.reqLevel} · +${item.bonusPer10h} за 10 ч</div>
+                </div>
+              </div>
+              <button onclick="withdrawToNFT('${item.id}')" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-extrabold shrink-0">
+                Вывести в NFT
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
-    document.getElementById("forgeUpBtn").addEventListener("click", () => {
-      state.forgeLevel = state.forgeLevel >= 100 ? 1 : Math.min(100, state.forgeLevel + 20);
-      save();
-      render();
-      toast(`Кузница прокачана до ${state.forgeLevel} уровня`);
-    });
+    // Update HUD & All Views
+    function renderAll() {
+      const { nftBonus, rateH } = calculateStats();
+      document.getElementById('forgeLevelDisplay').textContent = state.forgeLevel;
+      document.getElementById('miningRateDisplay').textContent = `${rateH} H`;
+      document.getElementById('nftBonusDisplay').textContent = nftBonus;
+      document.getElementById('goldBalanceDisplay').textContent = state.goldCoins.toLocaleString('ru-RU');
+      document.getElementById('inventoryCountBadge').textContent = state.onChainOwned.length + state.inGameUnlocked.length;
 
-    document.getElementById("mineCoinsBtn").addEventListener("click", () => {
-      state.coins += 500;
-      save();
-      render();
-      toast("Добыто +500 кристаллов");
-    });
+      const tonPill = document.getElementById('tonBalancePill');
+      const demoBtnText = document.getElementById('demoWalletBtnText');
+      if (state.walletConnected) {
+        tonPill.classList.remove('hidden');
+        tonPill.classList.add('flex');
+        document.getElementById('tonBalanceDisplay').textContent = `${state.tonBalance} TON`;
+        document.getElementById('hudPlayerTag').textContent = `@miner_tg (${state.walletAddress})`;
+        demoBtnText.textContent = state.walletAddress;
+      } else {
+        tonPill.classList.add('hidden');
+        tonPill.classList.remove('flex');
+        document.getElementById('hudPlayerTag').textContent = '@miner_tg';
+        demoBtnText.textContent = 'Демо-кошелёк TON';
+      }
 
-    document.getElementById("demoWalletBtn").addEventListener("click", () => {
-      state.demoWallet = !state.demoWallet;
-      save();
-      render();
-      toast(state.demoWallet ? "Демо-кошелёк TON подключён" : "Демо-кошелёк отключён");
-    });
-
-    document.getElementById("tabShowcaseBtn").addEventListener("click", () => {
-      state.tab = "showcase";
-      document.getElementById("tabShowcaseBtn").classList.add("active");
-      document.getElementById("tabInventoryBtn").classList.remove("active");
-      renderCards();
-    });
-
-    document.getElementById("tabInventoryBtn").addEventListener("click", () => {
-      state.tab = "inventory";
-      document.getElementById("tabInventoryBtn").classList.add("active");
-      document.getElementById("tabShowcaseBtn").classList.remove("active");
-      renderCards();
-    });
-
-    document.querySelectorAll(".filter-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        state.filter = chip.dataset.filter;
-        renderCards();
-      });
-    });
-
-    if (window.TON_CONNECT_UI) {
-      try {
-        window.tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
-          manifestUrl: `${window.location.origin}${window.location.pathname.replace(/index\.html$/, "")}tonconnect-manifest.json`,
-          buttonRootId: "ton-connect-slot"
-        });
-      } catch (_) {}
+      renderLevelStrip();
+      renderShowcase();
+      renderInventory();
     }
 
-    render();
+    // Event Console Logging
+    function addLog(message) {
+      const consoleEl = document.getElementById('eventLogConsole');
+      const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const row = document.createElement('div');
+      row.innerHTML = `<span class="text-emerald-500">[${time}]</span> ${message}`;
+      consoleEl.prepend(row);
+    }
+
+    function clearEventLog() {
+      document.getElementById('eventLogConsole').innerHTML = '';
+    }
+
+    // Custom Toast Notification (No alert() used)
+    function showToast(text, tone = 'emerald') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        emerald: 'bg-[#0f1f17] border-emerald-400 text-emerald-100',
+        amber: 'bg-[#21190c] border-amber-400 text-amber-100',
+        gold: 'bg-[#241c0a] border-yellow-400 text-yellow-100'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-bold transition transform translate-y-0 ${colors[tone] || colors.emerald}`;
+      toast.textContent = text;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initTonConnect();
+      addLog('Портал CRYPTO SECRET CRYSTAL запущен. Ожидание подключения кошелька TON...');
+      addLog('Синхронизация с Telegram Mini App: игрок @miner_tg (Кузница ур. 45).');
+      renderAll();
+    });
   </script>
 </body>
 </html>
+```
