@@ -75,6 +75,15 @@
       backdrop-filter: blur(8px);
     }
 
+    .tab-glow-content {
+      color: #bbf7d0;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.55), 0 0 20px rgba(74, 222, 128, 0.25);
+    }
+
+    .tab-glow-content svg {
+      filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.7));
+    }
+
     .slot-active {
       border-color: #4ade80 !important;
       box-shadow: 0 0 18px rgba(74, 222, 128, 0.45), inset 0 0 14px rgba(74, 222, 128, 0.2);
@@ -259,13 +268,13 @@
     <div class="space-y-2.5">
       <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#0e1713] border border-emerald-500/30 shadow-lg shadow-black/50">
         <!-- Tab 1: Витрина NFT (Кузница) -->
-        <button id="tabBtnShowcase" onclick="switchTab('showcase')" class="px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 slot-active text-emerald-200 text-center leading-tight">
+        <button id="tabBtnShowcase" onclick="switchTab('showcase')" class="px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 slot-active tab-glow-content text-center leading-tight">
           <span class="text-[17px] leading-none">⚒</span>
           <span>Витрина NFT (Кузница)</span>
         </button>
 
         <!-- Tab 2: Инвентарь игрока -->
-        <button id="tabBtnInventory" onclick="switchTab('inventory')" class="px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 text-stone-300 hover:text-white text-center leading-tight">
+        <button id="tabBtnInventory" onclick="switchTab('inventory')" class="px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 tab-glow-content hover:brightness-110 text-center leading-tight">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 6V4a3 3 0 0 1 6 0v2"/>
             <rect x="5" y="6" width="14" height="15" rx="3"/>
@@ -276,7 +285,7 @@
         </button>
 
         <!-- Tab 3: Связка с игрой -->
-        <button id="tabBtnGuide" onclick="switchTab('guide')" class="px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 text-stone-300 hover:text-white text-center leading-tight">
+        <button id="tabBtnGuide" onclick="switchTab('guide')" class="px-2 py-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 tab-glow-content hover:brightness-110 text-center leading-tight">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 3h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/>
             <path d="M8 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/>
@@ -763,12 +772,10 @@
         const btn = document.getElementById(tabs[key].btn);
         const view = document.getElementById(tabs[key].view);
         if (key === tabName) {
-          btn.classList.add('slot-active', 'text-emerald-200');
-          btn.classList.remove('text-stone-300');
+          btn.classList.add('slot-active');
           view.classList.remove('hidden');
         } else {
-          btn.classList.remove('slot-active', 'text-emerald-200');
-          btn.classList.add('text-stone-300');
+          btn.classList.remove('slot-active');
           view.classList.add('hidden');
         }
       });
