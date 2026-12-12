@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -144,13 +143,15 @@
       transform: translateY(-1px);
     }
 
-    /* Floating crystal animation */
+    /* Floating weapon animation */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(2px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
     }
     .animate-weapon {
       animation: floatSlow 3.6s ease-in-out infinite;
+      mix-blend-mode: screen;
+      object-fit: contain;
     }
 
     /* Custom Scrollbar */
@@ -213,14 +214,14 @@
 
       <!-- Right HUD Stats & TON Connect Controls -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Mining Speed Pill (matches "⚒ 2.7 H" from screenshot) -->
+        <!-- Mining Speed Pill -->
         <div class="hud-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-100" title="Текущая скорость добычи в игре с учётом NFT">
           <span class="text-amber-400">⚒</span>
           <span id="miningRateDisplay">2.7 H</span>
           <span class="text-[11px] text-emerald-400 font-semibold hidden sm:inline">(+<span id="nftBonusDisplay">70</span>/10ч)</span>
         </div>
 
-        <!-- Gold Coins Pill (matches "🟡 300" from screenshot) -->
+        <!-- Gold Coins Pill -->
         <div class="hud-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold text-yellow-300">
           <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-600 inline-flex items-center justify-center text-[10px] text-amber-950 font-black">C</span>
           <span id="goldBalanceDisplay">1 450</span>
@@ -264,7 +265,7 @@
             Прокачивай <strong>Кузницу</strong> в Telegram-игре <em>Crypto Secret Crystal</em>, чтобы постепенно открывать легендарные топоры и молоты и выводить их в виде <strong>NFT на кошелёк TON</strong> — или сминти редкий инструмент прямо здесь на сайте, чтобы мгновенно ускорить добычу кристаллов в шахте!
           </p>
 
-          <!-- Interactive Level Simulator Bar (for testing gradual unlocking) -->
+          <!-- Interactive Level Simulator Bar -->
           <div class="pt-2 flex flex-wrap items-center gap-2.5">
             <button onclick="simulateLevelUp()" class="btn-gold px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
               <span>🔨</span>
@@ -280,7 +281,7 @@
           </div>
         </div>
 
-        <!-- Right Progression Strip (inspired by screenshot #4: levels 1, 20, 40, 60, 80, 100) -->
+        <!-- Right Progression Strip -->
         <div class="lg:col-span-5 bg-black/55 border border-emerald-500/25 rounded-2xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Шкала открытия в Кузнице</span>
@@ -299,7 +300,7 @@
       </div>
     </section>
 
-    <!-- NAVIGATION TABS (Styled like the bottom dock bar in screenshots) -->
+    <!-- NAVIGATION TABS -->
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <div class="inline-flex p-1.5 rounded-2xl bg-[#101713] border border-emerald-500/30 shadow-lg shadow-black/50">
         <button id="tabBtnShowcase" onclick="switchTab('showcase')" class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 slot-active text-emerald-200">
@@ -317,9 +318,9 @@
         </button>
       </div>
 
-      <!-- Filter Pills (visible on Showcase tab) -->
+      <!-- Filter Pills -->
       <div id="showcaseFilters" class="flex flex-wrap items-center gap-1.5">
-        <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">Все (8)</button>
+        <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">Все (6)</button>
         <button onclick="setFilter('axe')" data-filter="axe" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">🪓 Топоры</button>
         <button onclick="setFilter('hammer')" data-filter="hammer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">🔨 Молоты</button>
         <button onclick="setFilter('ready')" data-filter="ready" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-black/40 text-stone-300 border border-white/10 hover:border-emerald-400/40">✨ Доступны к открытию</button>
@@ -329,7 +330,7 @@
 
     <!-- TAB 1: NFT SHOWCASE (ВИТРИНА) -->
     <section id="viewShowcase" class="space-y-4">
-      <div id="nftGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div id="nftGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         <!-- Cards rendered dynamically -->
       </div>
     </section>
@@ -461,73 +462,19 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
-    /**
-     * CRYPTO SECRET CRYSTAL — NFT Portal & Inventory State
-     * Simulates the bidirectional bridge between the Web Portal, TON Blockchain, and Telegram Mini App.
-     */
-
-    // Custom SVG Generator for Axes & Hammers inspired by Screenshot #4 (Levels 1, 20, 40, 60, 80, 100 + Warhammers)
-    function getWeaponSVG(type, themeColor, glowColor, crystalColor) {
-      if (type === 'axe') {
-        return `
-          <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 animate-weapon drop-shadow-[0_0_16px_${glowColor}]">
-            <defs>
-              <linearGradient id="blade_${themeColor.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f8fafc"/>
-                <stop offset="45%" stop-color="${themeColor}"/>
-                <stop offset="100%" stop-color="#1e293b"/>
-              </linearGradient>
-              <linearGradient id="shaft_${themeColor.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#3b2313"/>
-                <stop offset="50%" stop-color="#6b4226"/>
-                <stop offset="100%" stop-color="#29170b"/>
-              </linearGradient>
-            </defs>
-            <!-- Wooden/Runic Handle -->
-            <rect x="56" y="18" width="8" height="88" rx="4" fill="url(#shaft_${themeColor.replace('#','')})" stroke="#1a0f07" stroke-width="2"/>
-            <!-- Leather Wraps -->
-            <path d="M55 72 L65 76 M55 80 L65 84 M55 88 L65 92" stroke="#92400e" stroke-width="2.5"/>
-            <!-- Double Axe Blades -->
-            <path d="M56 30 C36 22, 22 32, 22 48 C22 64, 36 72, 56 62 Z" fill="url(#blade_${themeColor.replace('#','')})" stroke="#0f172a" stroke-width="2"/>
-            <path d="M64 30 C84 22, 98 32, 98 48 C98 64, 84 72, 64 62 Z" fill="url(#blade_${themeColor.replace('#','')})" stroke="#0f172a" stroke-width="2"/>
-            <!-- Glowing Edge Highlights -->
-            <path d="M25 35 C21 43, 21 53, 25 60" stroke="${crystalColor}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-            <path d="M95 35 C99 43, 99 53, 95 60" stroke="${crystalColor}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-            <!-- Center Crystal Core -->
-            <polygon points="60,36 67,47 60,58 53,47" fill="${crystalColor}" stroke="#ffffff" stroke-width="1.2"/>
-            <!-- Pommel Crystal -->
-            <polygon points="60,104 65,110 60,115 55,110" fill="${crystalColor}"/>
-          </svg>
-        `;
-      } else {
-        // Heavy Crystal Warhammer (Молот)
-        return `
-          <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 animate-weapon drop-shadow-[0_0_16px_${glowColor}]">
-            <defs>
-              <linearGradient id="hammerHead_${themeColor.replace('#','')}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e2e8f0"/>
-                <stop offset="50%" stop-color="${themeColor}"/>
-                <stop offset="100%" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-            <!-- Reinforced Handle -->
-            <rect x="55" y="16" width="10" height="90" rx="4" fill="#452715" stroke="#1c0f07" stroke-width="2"/>
-            <rect x="54" y="68" width="12" height="24" rx="2" fill="#78350f" stroke="#271605" stroke-width="1.5"/>
-            <!-- Massive Hammer Head -->
-            <rect x="24" y="26" width="72" height="34" rx="6" fill="url(#hammerHead_${themeColor.replace('#','')})" stroke="#0f172a" stroke-width="2.5"/>
-            <!-- Side Crystal Impact Plates -->
-            <polygon points="24,28 15,35 15,51 24,58" fill="${crystalColor}" stroke="#ffffff" stroke-width="1"/>
-            <polygon points="96,28 105,35 105,51 96,58" fill="${crystalColor}" stroke="#ffffff" stroke-width="1"/>
-            <!-- Runic Core -->
-            <polygon points="60,31 69,43 60,55 51,43" fill="${crystalColor}" stroke="#fef08a" stroke-width="1.5"/>
-            <!-- Top Spike -->
-            <polygon points="60,12 66,26 54,26" fill="${themeColor}" stroke="#0f172a" stroke-width="1.5"/>
-          </svg>
-        `;
-      }
+    function renderWeaponPNG(item, sizeClass = 'w-28 h-28 sm:w-32 sm:h-32', delaySec = 0) {
+      return `
+        <img
+          src="${item.img}"
+          alt="${item.name}"
+          loading="lazy"
+          style="animation-delay: ${delaySec}s; filter: drop-shadow(0 0 12px ${item.glowColor});"
+          class="${sizeClass} animate-weapon select-none"
+        />
+      `;
     }
 
-    // Master Catalog of Axes & Hammers (aligned with game screenshots)
+    // 6 PNG NFT items in repository root: axe-1.png .. axe-100.png
     const NFT_CATALOG = [
       {
         id: 'axe_lvl_1',
@@ -539,9 +486,8 @@
         rarityColor: 'text-stone-300 border-stone-400/40 bg-stone-500/15',
         bonusPer10h: 20,
         priceTon: 0.5,
-        themeColor: '#94a3b8',
-        glowColor: 'rgba(148,163,184,0.45)',
-        crystalColor: '#cbd5e1',
+        glowColor: 'rgba(148,163,184,0.48)',
+        img: './axe-1.png',
         description: 'Базовый кованый топор из первой шахты Crypto Secret. Ускоряет раскол фиолетовых кристаллов.'
       },
       {
@@ -551,12 +497,11 @@
         typeLabel: 'Топор',
         reqLevel: 20,
         rarity: 'Необычный',
-        rarityColor: 'text-amber-300 border-amber-400/40 bg-amber-500/15',
+        rarityColor: 'text-emerald-300 border-emerald-400/45 bg-emerald-500/15',
         bonusPer10h: 35,
         priceTon: 1.2,
-        themeColor: '#d97706',
-        glowColor: 'rgba(217,119,6,0.5)',
-        crystalColor: '#fbbf24',
+        glowColor: 'rgba(74,222,128,0.55)',
+        img: './axe-20.png',
         description: 'Закалён в горне Кузницы 20-го уровня. Высекает золотые самородки при каждом ударе.'
       },
       {
@@ -566,28 +511,12 @@
         typeLabel: 'Топор',
         reqLevel: 40,
         rarity: 'Редкий',
-        rarityColor: 'text-emerald-300 border-emerald-400/50 bg-emerald-500/20',
+        rarityColor: 'text-sky-300 border-sky-400/50 bg-sky-500/20',
         bonusPer10h: 50,
         priceTon: 2.5,
-        themeColor: '#22c55e',
-        glowColor: 'rgba(74,222,128,0.65)',
-        crystalColor: '#4ade80',
-        description: 'Пропитан токсичным изумрудным нектаром подземелий. Открывается на 40 уровне Кузницы.'
-      },
-      {
-        id: 'hammer_crystal_50',
-        name: 'Аметистовый Молот Рудокопа',
-        type: 'hammer',
-        typeLabel: 'Молот',
-        reqLevel: 50,
-        rarity: 'Редкий',
-        rarityColor: 'text-purple-300 border-purple-400/50 bg-purple-500/20',
-        bonusPer10h: 65,
-        priceTon: 3.2,
-        themeColor: '#9333ea',
-        glowColor: 'rgba(168,85,247,0.65)',
-        crystalColor: '#c084fc',
-        description: 'Тяжёлый двуручный молот с ядром из фиолетового кристалла. Дробит породу с двойной силой.'
+        glowColor: 'rgba(56,189,248,0.62)',
+        img: './axe-40.png',
+        description: 'Пропитан энергией кристаллов подземелий. Открывается на 40 уровне Кузницы.'
       },
       {
         id: 'axe_lvl_60',
@@ -596,13 +525,12 @@
         typeLabel: 'Топор',
         reqLevel: 60,
         rarity: 'Эпический',
-        rarityColor: 'text-teal-300 border-teal-400/50 bg-teal-500/20',
+        rarityColor: 'text-purple-300 border-purple-400/50 bg-purple-500/20',
         bonusPer10h: 80,
         priceTon: 4.5,
-        themeColor: '#0d9488',
-        glowColor: 'rgba(45,212,191,0.6)',
-        crystalColor: '#5eead4',
-        description: 'Выкован из древних шестерён гермодвери подземного бункера Crypto Secret.'
+        glowColor: 'rgba(192,132,252,0.65)',
+        img: './axe-60.png',
+        description: 'Клинок бездны с магическим свечением для пробивания плотных пород бункера Crypto Secret.'
       },
       {
         id: 'axe_lvl_80',
@@ -610,44 +538,27 @@
         type: 'axe',
         typeLabel: 'Топор',
         reqLevel: 80,
-        rarity: 'Эпический',
-        rarityColor: 'text-sky-300 border-sky-400/50 bg-sky-500/20',
+        rarity: 'Легендарный',
+        rarityColor: 'text-amber-300 border-amber-400/55 bg-amber-500/20',
         bonusPer10h: 100,
         priceTon: 6.0,
-        themeColor: '#0284c7',
-        glowColor: 'rgba(56,189,248,0.7)',
-        crystalColor: '#7dd3fc',
-        description: 'Сияет холодным пламенем голубых кристаллов. Сокращает время заполнения Склада.'
+        glowColor: 'rgba(251,191,36,0.68)',
+        img: './axe-80.png',
+        description: 'Сияет морозным пламенем глубин. Сокращает время заполнения Склада.'
       },
       {
         id: 'axe_lvl_100',
-        name: 'Демонический Топор Повелителя Шахты',
-        type: 'axe',
-        typeLabel: 'Топор',
-        reqLevel: 100,
-        rarity: 'Легендарный',
-        rarityColor: 'text-rose-300 border-rose-500/50 bg-rose-500/20',
-        bonusPer10h: 140,
-        priceTon: 9.5,
-        themeColor: '#e11d48',
-        glowColor: 'rgba(244,63,94,0.75)',
-        crystalColor: '#fb7185',
-        description: 'Вершина мастерства Кузницы 100-го уровня. Высший множитель добычи монет и кристаллов.'
-      },
-      {
-        id: 'hammer_titan_120',
         name: 'Молот Титана Секретного Кристалла',
         type: 'hammer',
         typeLabel: 'Молот',
-        reqLevel: 120,
+        reqLevel: 100,
         rarity: 'Мифический',
-        rarityColor: 'text-yellow-300 border-yellow-400/60 bg-yellow-500/20',
-        bonusPer10h: 180,
-        priceTon: 14.0,
-        themeColor: '#eab308',
-        glowColor: 'rgba(250,204,21,0.75)',
-        crystalColor: '#fef08a',
-        description: 'Эксклюзивный NFT-молот из сокровищницы хранителей. Даёт максимальный буст в Mini App.'
+        rarityColor: 'text-emerald-200 border-emerald-300/60 bg-emerald-400/20',
+        bonusPer10h: 140,
+        priceTon: 9.5,
+        glowColor: 'rgba(34,229,132,0.75)',
+        img: './axe-100.png',
+        description: 'Вершина мастерства Кузницы 100-го уровня. Высший множитель добычи монет и кристаллов.'
       }
     ];
 
@@ -656,24 +567,21 @@
       walletConnected: false,
       walletAddress: '',
       tonBalance: 12.50,
-      forgeLevel: 45, // Starting at Lvl 45 so Lvl 1, 20, 40 are already unlocked in-game!
+      forgeLevel: 45,
       goldCoins: 1450,
       currentTab: 'showcase',
       currentFilter: 'all',
-      // IDs of NFTs already minted on-chain in user's TON wallet
       onChainOwned: ['axe_lvl_1'],
-      // IDs of items unlocked in-game (by forgeLevel) that haven't been minted to NFT yet
       inGameUnlocked: ['axe_lvl_20', 'axe_lvl_40']
     };
 
     let tonConnectUI = null;
 
-    // Initialize TON Connect UI gracefully
     function initTonConnect() {
       try {
         if (window.TON_CONNECT_UI) {
           tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
-            manifestUrl: 'https://ton-connect.github.io/demo-dapp-with-react-ui/tonconnect-manifest.json',
+            manifestUrl: `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}tonconnect-manifest.json`,
             buttonRootId: 'ton-connect-btn-wrapper'
           });
 
@@ -698,7 +606,6 @@
       }
     }
 
-    // Toggle Demo Wallet for instant testing in preview
     function toggleDemoWallet() {
       if (state.walletConnected) {
         state.walletConnected = false;
@@ -714,7 +621,6 @@
       renderAll();
     }
 
-    // Calculate total mining boost from owned on-chain NFTs + in-game unlocked items
     function calculateStats() {
       let nftBonus = 0;
       state.onChainOwned.forEach(id => {
@@ -729,13 +635,12 @@
       return { nftBonus, rateH };
     }
 
-    // Simulate Forge Level Up (+20 levels)
     function simulateLevelUp() {
-      if (state.forgeLevel >= 120) {
-        showToast('Достигнут максимальный 120 уровень Кузницы!', 'amber');
+      if (state.forgeLevel >= 100) {
+        showToast('Достигнут максимальный 100 уровень Кузницы!', 'amber');
         return;
       }
-      state.forgeLevel = Math.min(120, state.forgeLevel + 20);
+      state.forgeLevel = Math.min(100, state.forgeLevel + 20);
       let newlyUnlocked = [];
 
       NFT_CATALOG.forEach(item => {
@@ -759,7 +664,6 @@
       renderAll();
     }
 
-    // Simulate Mining Gold Coins
     function simulateMineGold() {
       state.goldCoins += 500;
       addLog('Добыча в шахте: +500 монет начислено на склад.');
@@ -767,7 +671,6 @@
       renderAll();
     }
 
-    // Action 1: Mint directly on the Website (Site -> Wallet -> Game)
     function mintOnWebsite(itemId) {
       if (!state.walletConnected) {
         showToast('Сначала подключите TON кошелёк (или нажмите Демо-кошелёк)!', 'amber');
@@ -785,7 +688,6 @@
       if (!state.onChainOwned.includes(item.id)) {
         state.onChainOwned.push(item.id);
       }
-      // Remove from inGameUnlocked if it was waiting there
       state.inGameUnlocked = state.inGameUnlocked.filter(id => id !== item.id);
 
       addLog(`MINT TX [TON]: Сминчен NFT «${item.name}» за ${item.priceTon} TON → Отправлено в Telegram Mini App (+${item.bonusPer10h}/10ч).`);
@@ -793,7 +695,6 @@
       renderAll();
     }
 
-    // Action 2: Withdraw / Claim In-Game Unlocked Item to TON NFT (Game -> Wallet -> Site)
     function withdrawToNFT(itemId) {
       if (!state.walletConnected) {
         showToast('Подключите TON кошелёк для вывода предмета в NFT!', 'amber');
@@ -812,7 +713,6 @@
       renderAll();
     }
 
-    // Action 3: Simulate Selling / Transferring NFT on Getgems (demonstrates sync removal in game)
     function simulateSellNFT(itemId) {
       const item = NFT_CATALOG.find(x => x.id === itemId);
       if (!item) return;
@@ -827,7 +727,6 @@
       renderAll();
     }
 
-    // Open Inspection Modal
     function openItemModal(itemId) {
       const item = NFT_CATALOG.find(x => x.id === itemId);
       if (!item) return;
@@ -875,7 +774,7 @@
         </div>
         <h3 class="font-fantasy text-xl font-black text-amber-100">${item.name}</h3>
         <div class="bg-black/60 border border-white/10 rounded-2xl py-4 flex items-center justify-center">
-          ${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}
+          ${renderWeaponPNG(item, 'w-32 h-32')}
         </div>
         <p class="text-xs text-stone-300 leading-relaxed">${item.description}</p>
         <div class="grid grid-cols-2 gap-2 text-xs">
@@ -902,7 +801,6 @@
       modal.classList.remove('flex');
     }
 
-    // Tab Navigation
     function switchTab(tabName) {
       state.currentTab = tabName;
 
@@ -930,7 +828,6 @@
       renderAll();
     }
 
-    // Filter Showcase
     function setFilter(filterName) {
       state.currentFilter = filterName;
       document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -943,21 +840,18 @@
       renderShowcase();
     }
 
-    // Render Top Level Strip (matching screenshot #4: 1, 20, 40, 60, 80, 100)
     function renderLevelStrip() {
       const milestones = [1, 20, 40, 60, 80, 100];
       const container = document.getElementById('levelStripContainer');
       document.getElementById('stripLevelText').textContent = state.forgeLevel;
 
-      container.innerHTML = milestones.map(lvl => {
+      container.innerHTML = milestones.map((lvl, idx) => {
         const item = NFT_CATALOG.find(x => x.reqLevel === lvl) || NFT_CATALOG[0];
         const unlocked = state.forgeLevel >= lvl || state.onChainOwned.includes(item.id);
         return `
           <div onclick="openItemModal('${item.id}')" class="cursor-pointer rounded-xl p-1.5 border transition flex flex-col items-center justify-between ${unlocked ? 'slot-active' : 'bg-[#0e1411] border-white/10 opacity-55 hover:opacity-90'}">
             <div class="w-9 h-9 flex items-center justify-center">
-              <div class="scale-[0.34] origin-center">
-                ${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}
-              </div>
+              ${renderWeaponPNG(item, 'w-8 h-8', (idx * 0.35).toFixed(2))}
             </div>
             <span class="text-[11px] font-extrabold ${unlocked ? 'text-emerald-300' : 'text-stone-400'}">${lvl}</span>
           </div>
@@ -965,7 +859,6 @@
       }).join('');
     }
 
-    // Render NFT Showcase Grid
     function renderShowcase() {
       const grid = document.getElementById('nftGrid');
       const filtered = NFT_CATALOG.filter(item => {
@@ -978,7 +871,7 @@
         return true;
       });
 
-      grid.innerHTML = filtered.map(item => {
+      grid.innerHTML = filtered.map((item, idx) => {
         const isOwned = state.onChainOwned.includes(item.id);
         const isReady = state.inGameUnlocked.includes(item.id);
         const progressPct = Math.min(100, Math.round((state.forgeLevel / item.reqLevel) * 100));
@@ -1014,7 +907,6 @@
         return `
           <article class="bg-[#131a16] border ${cardBorder} rounded-2xl p-4 flex flex-col justify-between transition hover:-translate-y-1">
             <div>
-              <!-- Card Top Header -->
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${item.rarityColor}">
                   ${item.rarity}
@@ -1022,22 +914,19 @@
                 ${statusBadge}
               </div>
 
-              <!-- Weapon Illustration Box -->
               <div onclick="openItemModal('${item.id}')" class="cursor-pointer relative h-40 rounded-xl bg-gradient-to-b from-[#0b100d] to-[#17211c] border border-white/10 flex items-center justify-center overflow-hidden mb-3 group">
                 <div class="absolute inset-0 opacity-30 group-hover:opacity-50 transition" style="background: radial-gradient(circle at center, ${item.glowColor}, transparent 70%);"></div>
-                ${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}
+                ${renderWeaponPNG(item, 'w-28 h-28', (idx * 0.45).toFixed(2))}
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-[10px] font-bold text-stone-300 border border-white/10">
                   ${item.typeLabel} · Ур. ${item.reqLevel}
                 </span>
               </div>
 
-              <!-- Title & Description -->
               <h3 class="font-bold text-sm sm:text-base text-amber-100 mb-1 leading-snug">${item.name}</h3>
               <p class="text-[11px] text-stone-400 line-clamp-2 mb-3">${item.description}</p>
             </div>
 
             <div class="space-y-3">
-              <!-- Mining Bonus & Progress Bar -->
               <div class="bg-black/45 rounded-xl p-2.5 border border-white/5 space-y-1.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="text-stone-400">Бонус в шахте:</span>
@@ -1052,7 +941,6 @@
                 </div>
               </div>
 
-              <!-- Action Button -->
               ${actionBtn}
             </div>
           </article>
@@ -1060,7 +948,6 @@
       }).join('');
     }
 
-    // Render Player Inventory Tab
     function renderInventory() {
       const invTitle = document.getElementById('invWalletTitle');
       const invSub = document.getElementById('invWalletSubtitle');
@@ -1078,7 +965,6 @@
         invBtn.className = 'btn-emerald px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0';
       }
 
-      // 1. On-chain Owned List
       const onchainList = document.getElementById('onchainList');
       document.getElementById('onchainCount').textContent = state.onChainOwned.length;
 
@@ -1091,7 +977,7 @@
             <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black/50 border border-emerald-500/25">
               <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-xl bg-[#0e1512] border border-emerald-400/30 flex items-center justify-center shrink-0">
-                  <div class="scale-[0.42]">${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}</div>
+                  ${renderWeaponPNG(item, 'w-10 h-10')}
                 </div>
                 <div>
                   <div class="text-xs sm:text-sm font-extrabold text-amber-100">${item.name}</div>
@@ -1106,7 +992,6 @@
         }).join('');
       }
 
-      // 2. In-Game Unlocked Ready to Withdraw List
       const ingameList = document.getElementById('ingameReadyList');
       document.getElementById('ingameReadyCount').textContent = state.inGameUnlocked.length;
 
@@ -1119,7 +1004,7 @@
             <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black/50 border border-amber-500/25">
               <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-xl bg-[#18140c] border border-amber-400/30 flex items-center justify-center shrink-0">
-                  <div class="scale-[0.42]">${getWeaponSVG(item.type, item.themeColor, item.glowColor, item.crystalColor)}</div>
+                  ${renderWeaponPNG(item, 'w-10 h-10')}
                 </div>
                 <div>
                   <div class="text-xs sm:text-sm font-extrabold text-amber-100">${item.name}</div>
@@ -1135,7 +1020,6 @@
       }
     }
 
-    // Update HUD & All Views
     function renderAll() {
       const { nftBonus, rateH } = calculateStats();
       document.getElementById('forgeLevelDisplay').textContent = state.forgeLevel;
@@ -1164,7 +1048,6 @@
       renderInventory();
     }
 
-    // Event Console Logging
     function addLog(message) {
       const consoleEl = document.getElementById('eventLogConsole');
       const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1177,7 +1060,6 @@
       document.getElementById('eventLogConsole').innerHTML = '';
     }
 
-    // Custom Toast Notification (No alert() used)
     function showToast(text, tone = 'emerald') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -1195,7 +1077,6 @@
       }, 3200);
     }
 
-    // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
       initTonConnect();
       addLog('Портал CRYPTO SECRET CRYSTAL запущен. Ожидание подключения кошелька TON...');
@@ -1205,4 +1086,3 @@
   </script>
 </body>
 </html>
-```
